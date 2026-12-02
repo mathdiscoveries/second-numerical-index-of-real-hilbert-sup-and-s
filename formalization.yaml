@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The second numerical index of sums of a Hilbert space and a Banach space"
+  description: "We compute the second numerical index n'(X) of Kim, Lee, Martín and Merí for Hilbert sums: largest k with v(T) >= k ||T + Z(X)||, where v is the numerical radius and Z(X) is its kernel. Let H be a real Hilbert space (dim H >= 2), W != {0} a real Banach space, and c = √(243/343) = 9√21/49 = 0.8416975766... (truncated). Then n'(H ⊕∞ W) <= c and n'(H ⊕₁ W) <= c, sharpening √3/2; if n(W) > 0, n'(H ⊕∞ W) = n'(H ⊕₁ W) = min{c, n(W)}; if W is Hilbert, n'(H ⊕∞ W) = n'(H ⊕₁ W) = c. For W = H, n'(H ⊕∞ H) = n'(H ⊕₁ H) = c, sharpening [1/2, √3/2] and computing the two printed instances of Problem 10.7. For Problem 10.1, every t in [0, c] is n'(X) with n(X) = 0; (c, 1) stays open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/second-numerical-index-of-real-hilbert-sup-and-s"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["math.FA"]
+  msc2020: ["46B04", "46B20", "47A12"]
+
+sources:
+  - title: "The second numerical index of sums of a Hilbert space and a Banach space"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/second-numerical-index-of-real-hilbert-sup-and-s"
+    type: paper
+    location: "https://mathdiscoveries.org/results/second-numerical-index-of-real-hilbert-sup-and-s"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+  - title: "On a second numerical index for Banach spaces"
+    authors:
+      - "Sun Kwang Kim"
+      - "Han Ju Lee"
+      - "Miguel Martín"
+      - "Javier Merí"
+    id: "https://arxiv.org/abs/1604.06198"
+    type: paper
+    location: "https://arxiv.org/abs/1604.06198"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces the second numerical index n'(X) (pp. 1-2), Example 2.6, Example 3.2, Example 5.8, Problem 10.1, and Problem 10.7."
+  - title: "Numerical index of vector-valued function spaces"
+    authors:
+      - "Miguel Martín"
+      - "Rafael Payá"
+    id: "https://doi.org/10.4064/sm-142-3-269-280"
+    type: paper
+    location: "https://doi.org/10.4064/sm-142-3-269-280"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studia Math. 142 (2000), 269-280. Background for Proposition 1 and Example 3(b) (used in KLMM16 Example 3.2, formalized in exists_infiniteDimensional_secondNumericalIndex_eq_zero)."
+  - title: "The group of isometries of a Banach space and duality"
+    authors:
+      - "Miguel Martín"
+    id: "https://doi.org/10.1016/j.jfa.2008.06.004"
+    type: paper
+    location: "https://doi.org/10.1016/j.jfa.2008.06.004"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "J. Funct. Anal. 255 (2008), 2966-2976. Background for Proposition 4.2 used in KLMM16 Example 2.6 (hypothesis NumericalIndexDualPairs of secondNumericalIndex_dual)."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization comparing 25 theorems (11 of 12 main results in Lean + 1 conditional given NumericalIndexDualPairs, together with 13 supporting and auxiliary theorems), zero sorry, zero native_decide, standard axioms only (propext, Quot.sound, Classical.choice). Twenty-four compared theorems have no external hypotheses; secondNumericalIndex_dual is parameterized by the single atomic external-literature hypothesis NumericalIndexDualPairs (Kim, Lee, Martín and Merí 2016, Example 2.6)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None on the 25 compared theorem statements; secondNumericalIndex_dual is parameterized by the single atomic external-literature hypothesis NumericalIndexDualPairs (Kim, Lee, Martín and Merí 2016, Example 2.6), while the remaining 24 compared theorems have no external hypotheses."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via SecondNumericalIndexOfRealHilbertSupAndS/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "SecondNumericalIndexOfRealHilbertSupAndS"
+  theorems:
+    - name: "secondNumericalIndex_sup_pair"
+      informal: "Corollary (sup self-sum): n'(H ⊕∞ H) = √(243/343) for every real Hilbert space H with dim H >= 2."
+    - name: "secondNumericalIndex_sum_pair"
+      informal: "Corollary (sum self-sum): n'(H ⊕₁ H) = √(243/343) for every real Hilbert space H with dim H >= 2."
+    - name: "secondNumericalIndex_plane_pair"
+      informal: "Plane pair specialization: n'(ℓ₂² ⊕∞ ℓ₂²) = n'(ℓ₂² ⊕₁ ℓ₂²) = √(243/343)."
+    - name: "index_constant_closed_form"
+      informal: "Closed form of the constant: √(243/343) = 9√21/49."
+    - name: "secondNumericalIndex_complex_pair"
+      informal: "Corollary (instances of KLMM16 Problem 10.7): n'((ℂ ⊕∞ ℂ)_ℝ) = n'((ℂ ⊕₁ ℂ)_ℝ) = √(243/343)."
+    - name: "secondNumericalIndex_sup_le"
+      informal: "Theorem (upper bound, sup sum): n'(H ⊕∞ W) <= √(243/343) for real Hilbert H (dim H >= 2) and nonzero real Banach W."
+    - name: "secondNumericalIndex_sum_le"
+      informal: "Theorem (upper bound, sum): n'(H ⊕₁ W) <= √(243/343) for real Hilbert H (dim H >= 2) and nonzero real Banach W."
+    - name: "secondNumericalIndex_sup_of_numericalIndex_pos"
+      informal: "Theorem (positive numerical index, sup sum): if n(W) > 0 then n'(H ⊕∞ W) = min{√(243/343), n(W)}."
+    - name: "secondNumericalIndex_sum_of_numericalIndex_pos"
+      informal: "Theorem (positive numerical index, sum): if n(W) > 0 then n'(H ⊕₁ W) = min{√(243/343), n(W)}."
+    - name: "secondNumericalIndex_sup_hilbert"
+      informal: "Theorem (Hilbert W, sup sum): if W is a real Hilbert space of positive dimension then n'(H ⊕∞ W) = √(243/343)."
+    - name: "secondNumericalIndex_sum_hilbert"
+      informal: "Theorem (Hilbert W, sum): if W is a real Hilbert space of positive dimension then n'(H ⊕₁ W) = √(243/343)."
+    - name: "secondNumericalIndex_plane_line"
+      informal: "Corollary (plane and line): n'(ℓ₂² ⊕∞ ℝ) = n'(ℓ₂² ⊕₁ ℝ) = √(243/343)."
+    - name: "secondNumericalIndex_range"
+      informal: "Conditional form of the range corollary (both hypotheses proved in Lean and discharged in secondNumericalIndex_range_unconditional)."
+    - name: "secondNumericalIndex_dual"
+      informal: "Corollary (space and dual, conditional on NumericalIndexDualPairs): for c >= s >= t > 0 there exists a real Banach space X with n(X) = n(X*) = 0, n'(X) = s, and n'(X*) = t."
+    - name: "exists_infiniteDimensional_secondNumericalIndex_eq_zero"
+      informal: "KLMM16 Example 3.2 (from Martín and Payá 2000, Example 3(b)): existence of an infinite-dimensional real Banach space X with n'(X) = 0."
+    - name: "secondNumericalIndex_range_unconditional"
+      informal: "Corollary (range on n(X) = 0 spaces): every t in [0, c] is n'(X) for a nonzero real Banach space X with n(X) = 0 (4D for 0 < t <= c, 3D for t = c, and every nonzero finite-dimensional space has n'(X) > 0)."
+    - name: "supSum_rows"
+      informal: "Lemma (rows of a sup sum): row formulas for numerical radius, operator norm, and quotient norm on Y ⊕∞ W."
+    - name: "oneSum_cols"
+      informal: "Lemma (columns of a sum): column formulas for numerical radius, operator norm, and quotient norm on Y ⊕₁ W."
+    - name: "lieAlgebra_supSum_oneSum"
+      informal: "Lemma (Lie algebra of a sum): Z(X) = {diag(S, R) : S in Z(Y), R in Z(W)} for Y ⊕∞ W and Y ⊕₁ W."
+    - name: "numericalIndex_hilbert_sum_eq_zero"
+      informal: "Lemma (numerical index zero): n(X) = n(X*) = 0 for H ⊕∞ W and H ⊕₁ W when H has two orthonormal vectors."
+    - name: "scalar_inequality"
+      informal: "Lemma (scalar inequality): rational identity for 343/243 - G(r), positivity of the cubic factor, and G(r) <= c^{-2} with unique equality at r = 1/3."
+    - name: "planar_inequality"
+      informal: "Lemma (planar inequality): for every symmetric operator S on ℝ² and vector b, max_{u in S¹}(||Su|| + |<b, u>|) <= c^{-1} max_{v in S¹}|<Sv, v> + <b, v>|."
+    - name: "hilbert_row_inequality"
+      informal: "Lemma (Hilbert row inequality): sup_{u in S_H}(||Su|| + q(u)) <= c^{-1} sup_{u in S_H}(|<Au, u>| + q(u)) for nonempty symmetric bounded Φ in H*."
+    - name: "folding_supSum_oneSum"
+      informal: "Lemma (folding): R_W >= n(W) ||[T₂₁ T₂₂]|| in Y ⊕∞ W and C_W >= n(W) sup_{w in S_W}(||T₁₂ w|| + ||T₂₂ w||) in Y ⊕₁ W when n(W) > 0."
+    - name: "witness_supSum_oneSum"
+      informal: "Lemma (witness operators): extremal rank-one-cross operators T on H ⊕∞ W and T' on H ⊕₁ W attain v(T) = v(T') = 9 and ||T + Z|| = ||T' + Z|| = 7√21/3 = 7√(7/3), yielding n'(X) <= c."

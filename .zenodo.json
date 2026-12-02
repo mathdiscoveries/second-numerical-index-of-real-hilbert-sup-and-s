@@ -1,0 +1,47 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "The second numerical index of sums of a Hilbert space and a Banach space",
+  "description": "Lean 4 + Mathlib formalization of the second numerical index of sup and sum direct sums of a real Hilbert space (dim H >= 2) and a real Banach space, settling the exact constant c = sqrt(243/343) = 9*sqrt(21)/49 = 0.8416975766... (truncated), the printed instances of KLMM16 Problem 10.7, and the [0, c] range contribution to Problem 10.1 (25 compared theorems; 11 of 12 main results in Lean + 1 conditional given NumericalIndexDualPairs; zero sorry, zero native_decide, standard axioms only). AI-assisted proof and Lean 4 formalization generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/second-numerical-index-of-real-hilbert-sup-and-s",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "theorem proving",
+    "functional analysis",
+    "Banach space",
+    "numerical index",
+    "second numerical index",
+    "Hilbert space"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/second-numerical-index-of-real-hilbert-sup-and-s",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1604.06198",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/sm-142-3-269-280",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jfa.2008.06.004",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
+}

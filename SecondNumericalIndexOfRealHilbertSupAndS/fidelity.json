@@ -1,0 +1,1024 @@
+{
+  "schema_version": 2,
+  "target": "SecondNumericalIndexOfRealHilbertSupAndS",
+  "pinned_commit": "5853728",
+  "spec_commit": "92e6955",
+  "sources_sha256": "41cec074f5487cbdf52e18644f9ad8d573f98f426f33bcac2fdb2c3b6220b2a7",
+  "packet_sha256": "fa2223d4e0dbbc22fa17ef4ed750e588b4847f9db1cee1df2fabe40910270d1b",
+  "first_reading_sha256": "23e58508b44154274b99d49fc2c9bf4aa0ddfa0db2e13bbc7315bba3100f041c",
+  "spec_author": {
+    "model": "claude-opus-5-5",
+    "family": "anthropic"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "gemini-4-neon-xhigh",
+      "family": "google",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "23e58508b44154274b99d49fc2c9bf4aa0ddfa0db2e13bbc7315bba3100f041c"
+    }
+  ],
+  "scope": {
+    "summary": "Statement-fidelity and proof-trust audit of FA01 Spec v2 (SecondNumericalIndexOfRealHilbertSupAndS), including the hE2 Spec revision (commit 2069696, landed through 5b4002f) and FA01 Draft 2 Advisory A3 (Supporting Lemmas 14–22, Spec revision commit 40fb82b, landed at 5853728), covering all 25 Spec theorems and 23 Spec definitions: C1–C5 (self-sums H ⊕∞ H, H ⊕₁ H, plane/complex specializations, and closed form of c = √(243/343)), N1–N7 (general sums H ⊕∞ W and H ⊕₁ W, Hilbert W, plane-and-line corollary), N8 (unconditional cor:range on n = 0 spaces), N8c (frozen conditional cor:range, superseded by N8), N9 (space-and-dual pairs), N10 (KLMM16 Example 3.2: existence of an infinite-dimensional real Banach space with n′(X) = 0), and L14–L22 (Draft 2 Section 3 supporting lemmas lem:rows, lem:cols, lem:lie, lem:index-zero, lem:scalar, lem:planar, lem:hilbert-row, lem:fold, and lem:witness, all proved pure-kernel in SupportingLemmas.lean). The paper main set stays at 12 claims (11 pure kernel + 1 conditional N9 under sole remaining external hypothesis E4 NumericalIndexDualPairs), while all 13 non-main Spec claims (C3, C4, N8c, N10, L14–L22) are pure kernel.",
+    "spec_revision_he2": "2069696",
+    "spec_authorship": {
+      "v1_C1_to_C5_and_first_four_definitions": {
+        "model": "gpt-6.2-astra",
+        "family": "openai"
+      },
+      "v2_2026_12_01_revision_numericalIndex_cited_props_and_N1_to_N9": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic"
+      },
+      "v2_2026_12_01_he2_revision_2069696_N8_unconditional_and_N10": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic"
+      },
+      "v2_2026_12_02_a3_revision_40fb82b_L14_to_L22": {
+        "model": "claude-opus-5-5",
+        "family": "anthropic",
+        "session_id": "3af389f1-2c1e-43ba-8ce7-db63c9a07e26",
+        "locked": true
+      }
+    },
+    "proof_audit": {
+      "commit": "5853728",
+      "spec_revision_he2": "2069696",
+      "main_vs_spec_text_match": "All 25 Spec theorems and 23 Spec definitions match Spec.lean verbatim and pass the kernel comparator (inputs6/receipts/smoke-report.json: comp_ok = true, spec_comparator_checked = 58, spec_mismatches = [], comp_errors = []). All 16 previously frozen theorem statements keep byte-identical statement_sha256 hashes in inputs6/fidelity-packet.json; all 9 new supporting lemmas (L14–L22) are proved in SupportingLemmas.lean with pinned universes (u_2, u_3, u_4, u_5) matching Spec.lean and re-exported by the root library module.",
+      "forbidden_constructs": "Zero sorry, admit, axiom, native_decide, implemented_by, @[extern], opaque, unsafe, partial def, autoImplicit true, or custom macro/syntax/notation across all 40 non-Spec/SpecBlind .lean files (42 .lean files total; Spec.lean has 25 theorem sorrys and SpecBlind.lean has 23 theorem sorrys only; zero custom or orphan instances in SupportingLemmas.lean, SpecEquiv.lean, or Sanity.lean).",
+      "cited_props_isolation": "Both TwoDimNumericalIndexValues (CitedE1.lean: twoDimNumericalIndexValues, plus twoDimNumericalIndex_of_mem_Icc on [0, 1]) and ExistsSecondNumericalIndexZero (CitedE2.lean: existsSecondNumericalIndexZero) are now proved in Lean. Only NumericalIndexDualPairs (E4) remains as a cited external-literature hypothesis, appearing solely as an explicit hypothesis of secondNumericalIndex_dual; never assumed globally or proved vacantly.",
+      "e1_hardening": "Commit d8dc29b added CitedE1.lean (proving TwoDimNumericalIndexValues and full DMPW 1970 Theorem 3.6 on [0, 1] via continuity of s ↦ n(Plane s) and IVT, using project-local Plane s instances with zero orphan instances) and RangeE2.lean (deriving Spec's exact range conclusion from hE2 alone).",
+      "he2_hardening": "Commits 2069696–5b4002f append Revision 2026-12-01 (hE2) to Spec.lean without altering any frozen line, add CitedE2.lean (proving general L1Sum.secondNumericalIndex_lp_one_eq_zero for ℓ₁-sums with n(E_k) > 0 and n(E_k) → 0, instantiating lp (fun k => Plane (s k)) 1 with n(Plane s_k) = 1/(k+1) and project-local FiniteDimensional/CompleteSpace instances on Plane with zero orphan instances, deriving ¬FiniteDimensional from IndexFinDim, and proving exists_infiniteDimensional_secondNumericalIndex_eq_zero, existsSecondNumericalIndexZero, and unconditional secondNumericalIndex_range_unconditional), append the locked blind addendum (session e79045df, edits_by_coordinator 0) to SpecBlind.lean, add to SpecEquiv.lean the iff bridge equiv_exists_infiniteDimensional_secondNumericalIndex_eq_zero (N10), the conclusion-equivalence range_unconditional_iff_blind_range, and (commit 5b4002f) the top-level one-way gate bridge range_unconditional_imp_blind_range (N8; clean build exit 0, 0 warnings in server-request-23.txt), update Sanity.secondNumericalIndex_range_nonvacuous to witness both binders of frozen secondNumericalIndex_range, and wire CitedE2 into the root module and Verify.lean (381 unique public #print axioms, all depending only on [propext, Classical.choice, Quot.sound] in server-request-20.txt and server-request-22.txt).",
+      "e3_finite_dimensional_positivity": "Proved directly in IndexFinDim.lean (Index.secondNumericalIndex_pos_of_finiteDimensional) via submodule complement of zeroRadiusSubmodule and sphere compactness, not cited.",
+      "red_resolution": "Prior Defs.lean levelParams mismatch on numericalIndex (u_2 vs Spec u_3) resolved in commit 1fc842a by pinning numericalIndex to Type u_3 in Defs.lean and redeclaring H in Main.lean's Sums and HilbertSums sections (u_3, u_4); confirmed by comparator.json (spec_mismatches: []).",
+      "spec_revision_a3": "40fb82b",
+      "a3_supporting_lemmas": "Commits 40fb82b–5853728 append section SupportingLemmas (15 helper defs + 9 theorems L14–L22) to Spec.lean (locked Anthropic Claude Opus 5.5 seat 3af389f1) and 9 independent blind theorems to SpecBlind.lean (locked Google Gemini 4 Neon XHigh seat cd29c9ea, with 3 disclosed mechanical WithLp.toLp constructor fixes in toLInf/toL1/mulVecEll2 and zero mathematical edits), prove all 9 lemmas pure-kernel in SupportingLemmas.lean, add 9 full ↔ (iff) bridges to SpecEquiv.lean (all kernel-bound in smoke-report.json with bad_axioms = []), add 9 kernel-bound non-vacuity witnesses plus affirmative and negative mutant tests for all 15 new Spec defs in Sanity.lean, wire SupportingLemmas into the root module and Verify.lean (390 unique public #print axioms, all depending solely on [propext, Classical.choice, Quot.sound] in inputs6/receipts/axioms.out), and rebuild build.log cleanly across all 6 targets (exit 0, 0 warnings on all non-Spec/SpecBlind targets)."
+    },
+    "covered_in_spec": {
+      "definitions": [
+        "SecondNumericalIndexOfRealHilbertSupAndS.IsNormingPair (Π(X))",
+        "SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius (v(T))",
+        "SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm (‖T + Z(X)‖ with Z(X) inlined as numericalRadius K = 0)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (n′(X), unit quotient-sphere infimum form)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex (n(X), unit sphere infimum form)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.TwoDimNumericalIndexValues (DMPW 1970 Thm 3.6 on (0, c]; proved in Lean in CitedE1.lean as twoDimNumericalIndexValues, no longer cited)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.ExistsSecondNumericalIndexZero (KLMM16 Ex 3.2 / Martín–Payá 2000 Ex 3(b), guarded with Nontrivial X; proved in Lean in CitedE2.lean as existsSecondNumericalIndexZero, no longer cited)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.NumericalIndexDualPairs (sole remaining cited external hypothesis E4, KLMM16 Ex 2.6 / Martín 2008 Prop 4.2 / Martín–Payá 2000 Prop 1, restricted to 0 < t ≤ s ≤ c)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.rowRadius (R_Y / R_W row radius helper for Lemma 14 / 21)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.colRadius (C_Y / C_W column radius helper for Lemma 15 / 21)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.colNorm (sup_{x ∈ S_E} (‖P x‖ + ‖Q x‖) column norm helper for Lemma 15 / 21)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.dualSetSup (q(u) = sup_{φ ∈ Φ} φ(u) helper for Lemma 20)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.supBlock11 (T₁₁ block on Y ⊕∞ W)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.supBlock12 (T₁₂ block on Y ⊕∞ W)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.supBlock21 (T₂₁ block on Y ⊕∞ W)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.supBlock22 (T₂₂ block on Y ⊕∞ W)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.oneBlock11 (T₁₁ block function on Y ⊕₁ W)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.oneBlock12 (T₁₂ block function on Y ⊕₁ W)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.oneBlock21 (T₂₁ block function on Y ⊕₁ W)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.oneBlock22 (T₂₂ block function on Y ⊕₁ W)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.IsSupDiag (block-diagonal predicate K(y,w) = (Sy, Rw) on Y ⊕∞ W)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.IsOneDiag (block-diagonal predicate K(y,w) = (Sy, Rw) on Y ⊕₁ W)",
+        "SecondNumericalIndexOfRealHilbertSupAndS.scalarG (scalar rational bound G(r) = (5 - r)(r² - 2r - 1)² / (4(3r + 1)) for Lemma 18)"
+      ],
+      "theorems": [
+        "C1: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_pair (exact, is_main=true)",
+        "C2: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_pair (exact, is_main=true)",
+        "C3: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_pair (exact against Part 2 ℓ₂² sentence, is_main=false)",
+        "C4: SecondNumericalIndexOfRealHilbertSupAndS.index_constant_closed_form (exact, is_main=false)",
+        "C5: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_complex_pair (exact, is_main=true)",
+        "N1: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le (exact, is_main=true)",
+        "N2: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le (exact, is_main=true)",
+        "N3: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos (exact, is_main=true)",
+        "N4: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos (exact, is_main=true)",
+        "N5: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert (exact, is_main=true)",
+        "N6: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert (exact, is_main=true)",
+        "N7: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_line (exact, is_main=true)",
+        "N8: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_unconditional (exact, unconditional pure kernel with E1 proved in CitedE1.lean and E2 proved in CitedE2.lean, is_main=true)",
+        "N8c: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range (exact, frozen conditional form superseded by N8, both binders proved in Lean, is_main=false)",
+        "N9: SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual (exact under sole remaining cited hypothesis E4 NumericalIndexDualPairs, is_main=true)",
+        "N10: SecondNumericalIndexOfRealHilbertSupAndS.exists_infiniteDimensional_secondNumericalIndex_eq_zero (exact, KLMM16 Example 3.2 proved in CitedE2.lean, is_main=false)",
+        "L14: SecondNumericalIndexOfRealHilbertSupAndS.supSum_rows (exact, Draft 2 Lemma 14 lem:rows, is_main=false)",
+        "L15: SecondNumericalIndexOfRealHilbertSupAndS.oneSum_cols (exact, Draft 2 Lemma 15 lem:cols, is_main=false)",
+        "L16: SecondNumericalIndexOfRealHilbertSupAndS.lieAlgebra_supSum_oneSum (exact, Draft 2 Lemma 16 lem:lie, is_main=false)",
+        "L17: SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex_hilbert_sum_eq_zero (exact, Draft 2 Lemma 17 lem:index-zero, is_main=false)",
+        "L18: SecondNumericalIndexOfRealHilbertSupAndS.scalar_inequality (exact, Draft 2 Lemma 18 lem:scalar, is_main=false)",
+        "L19: SecondNumericalIndexOfRealHilbertSupAndS.planar_inequality (exact, Draft 2 Lemma 19 lem:planar, is_main=false)",
+        "L20: SecondNumericalIndexOfRealHilbertSupAndS.hilbert_row_inequality (exact, Draft 2 Lemma 20 lem:hilbert-row, is_main=false)",
+        "L21: SecondNumericalIndexOfRealHilbertSupAndS.folding_supSum_oneSum (exact, Draft 2 Lemma 21 lem:fold, is_main=false)",
+        "L22: SecondNumericalIndexOfRealHilbertSupAndS.witness_supSum_oneSum (exact, Draft 2 Lemma 22 lem:witness, is_main=false)"
+      ]
+    },
+    "not_in_spec": {
+      "U1": "Decimal value of c (≈ 0.8416975766 in Part 1 and truncated/rounded-down decimal expansion in Part 2) and c⁻¹ = √(343/243).",
+      "U2": "Comparison with KLMM16 Example 5.6 (c² = 243/343 < 3/4) and Example 5.8 bracket (1/2 ≤ n′ ≤ √3/2); Sanity.lean proves ≠ √3/2 on the plane pairs.",
+      "U3": "Explicit isometries (ℂ ⊕∞ ℂ)_ℝ = ℝ² ⊕∞ ℝ² and (ℂ ⊕₁ ℂ)_ℝ = ℝ² ⊕₁ ℝ² (Spec.lean proves C3 and C5 separately; SpecEquiv constructs the isometries for bridging).",
+      "U4": "Value {1} in the Problem 10.1 range remark '[0, c] ∪ {1}' (the {1} value is KLMM16 Theorem 3.3, n′(H) = 1 for Hilbert spaces, cited in prose and not a Spec theorem).",
+      "U5": "General Part 3 setup properties: equivalence of the infimum definition of n′(X) with inf{v(T)/‖T+Z(X)‖ : T ∉ Z(X)} and max{k ≥ 0 : k‖T+Z(X)‖ ≤ v(T)}; closedness/properness of Z(X); n(X) ≤ n′(X) (proved internally in IndexBasics.lean); n(X) > 0 ⇒ Z(X) = {0} ∧ n′(X) = n(X) (proved internally in IndexBasics.lean); dual identifications (Y ⊕∞ W)* = Y* ⊕₁ W* (proved internally in IndexDual.lean) and (Y ⊕₁ W)* = Y* ⊕∞ W*; Hilbert-space characterizations of Π(H), v(A), Z(H), and 2D skew operators.",
+      "U6": "Remaining proof-internal prose calculations not separately promoted to Spec theorems: Part 1 internal lemmas (Lemmas 1–2, Corollary 3, (★), (★★), extreme-point contact sub-steps), n(ℝ) = 1 (proved internally in IndexBasics.lean and Sanity.lean), and the explicit prose construction W = X(E_t) ⊕∞ E_s inside the proof of cor:dual. (All nine Draft 2 Section 3 supporting lemmas — lem:rows, lem:cols, lem:lie, lem:index-zero, lem:scalar, lem:planar, lem:hilbert-row, lem:fold, lem:witness — are now formalized in Spec.lean and proved in SupportingLemmas.lean as L14–L22.)",
+      "U7": "Prior results cited in prose (KLMM16 Theorem 3.3, Example 5.6, Example 5.8, Proposition 5.5, Proposition 8.9) and other absolute sums in KLMM16 Problem 10.7."
+    },
+    "not_addressed": "Other absolute sums besides ⊕∞ and ⊕₁ named in KLMM16 Problem 10.7, and whether the range of n′ on n = 0 spaces meets (c, 1).",
+    "spec_revision_a3": "40fb82b"
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "Let H be a real Hilbert space with dim H ≥ 2 (any cardinality of dimension). Then n′(H ⊕∞ H) = n′(H ⊕₁ H) = √(243/343) = 9√21/49 ≈ 0.8416975766.",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_pair",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_self",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_sup_pair",
+      "lean_statement_sha256": "65b9898c1241e6880296cab42896a66ad00dba6618729ed86a96bd637b379598",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_pair_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact formalization of the H ⊕∞ H equality of the Part 1 theorem (and verbatim Part 2 Corollary cor:fa01-sup): universe-polymorphic over H : Type u_2, real Hilbert space with 2 ≤ Module.rank ℝ H (any finite dimension ≥ 2 or infinite cardinality), sup norm on H × H, constant √(243/343). C2 covers H ⊕₁ H, C4 covers = 9√21/49, and ≈ 0.8416975766 is unformalized (U1). Bridged by iff via WithLp.prodEquivₗᵢ. Proved in Main.lean."
+    },
+    {
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "Let H be a real Hilbert space with dim H ≥ 2 (any cardinality of dimension). Then n′(H ⊕∞ H) = n′(H ⊕₁ H) = √(243/343) = 9√21/49 ≈ 0.8416975766.",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_pair",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_self",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_sum_pair",
+      "lean_statement_sha256": "46240f1129aec76125345b3bbb96c7311b1613a9714bd8b089c5bb46ee832817",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_pair_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact formalization of the H ⊕₁ H equality of the Part 1 theorem (and verbatim Part 2 Corollary cor:fa01-sum): universe-polymorphic over H : Type u_2, real Hilbert space with 2 ≤ Module.rank ℝ H, ℓ₁ sum norm on WithLp 1 (H × H), constant √(243/343). Bridged by iff via unfolding (LinearIsometryEquiv.refl). Proved in Main.lean."
+    },
+    {
+      "claim_id": "C3",
+      "is_main": false,
+      "informal_statement": "Identifying $\\C$ as a real Hilbert space with $\\ell_2^2$ gives $\\np(\\ell_2^2\\sinf\\ell_2^2) = \\np(\\ell_2^2\\sone\\ell_2^2) = c$.",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_pair",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_complex_pair",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_plane_pair",
+      "lean_statement_sha256": "991aae9fb674691a8b077045d2ff75a740886f77adafe023c3d0a4118b41ea01",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Binder count is 0 (no non-vacuity witness needed). Matched to the Part 2 ℓ₂² sentence rather than the Part 1 Scope sentence (since C5 now directly formalizes the complex pair (ℂ ⊕∞ ℂ)_ℝ, (ℂ ⊕₁ ℂ)_ℝ of cor:plane-pair, and Part 2 states the ℓ₂² pair equality as its own sentence). With E := EuclideanSpace ℝ (Fin 2), the Lean conjunction matches n′(ℓ₂² ⊕∞ ℓ₂²) = n′(ℓ₂² ⊕₁ ℓ₂²) = c exactly; the prose phrase 'Identifying ℂ as a real Hilbert space with ℓ₂² gives' is the derivation link from C5. Bridged by iff to SpecBlind's complex pair via supComplexPlane and sumComplexPlane. Proved in Main.lean."
+    },
+    {
+      "claim_id": "C4",
+      "is_main": false,
+      "informal_statement": "= 9√21/49",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.index_constant_closed_form",
+      "blind_theorem": "SecondNumericalIndexBlind2.c_eq_closed_form",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_index_constant_closed_form",
+      "lean_statement_sha256": "f1331afd476a40b1a08ad7cc662ad84ae48407bc8aa313b6dc468910731691c9",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Binder count is 0 (no non-vacuity witness needed). Exact radical identity √(243 / 343) = 9 * √21 / 49 in ℝ. Bridged by Iff.rfl (definitional unfolding of c). Proved in Main.lean."
+    },
+    {
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "\\begin{corollary}[The instances of Problem~10.7]\\label{cor:plane-pair} $\\np\\big((\\C\\sinf\\C)_{\\R}\\big) = \\np\\big((\\C\\sone\\C)_{\\R}\\big) = c$. \\end{corollary}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_complex_pair",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_complex_pair",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_complex_pair",
+      "lean_statement_sha256": "a7c160ccb8160b4a306e824bb50a6069146a90355c620d159162847d27aa56c2",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Binder count is 0 (no non-vacuity witness needed). Exact formalization of cor:plane-pair: secondNumericalIndex takes [NormedSpace ℝ X] and ℝ-linear operators/functionals, so ℂ × ℂ and WithLp 1 (ℂ × ℂ) are genuinely the real Banach spaces (ℂ ⊕∞ ℂ)_ℝ and (ℂ ⊕₁ ℂ)_ℝ. Bridged by iff via WithLp.prodEquivₗᵢ (sup half) and refl (sum half). Proved in Main.lean. is_main aligned with the paper's main set (12 claims), lean-factory 2026-12-01 10:0xZ."
+    },
+    {
+      "claim_id": "N1",
+      "is_main": true,
+      "informal_statement": "\\begin{theorem}[Upper bound, sup sum]\\label{thm:sup-upper} $\\np(H\\sinf W) \\le c$. \\end{theorem}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_le",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_sup_le",
+      "lean_statement_sha256": "c0e8850112356764fc3d1afd26581377c2a200ced47065b5fe08c0646a222ac0",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to thm:sup-upper under the standing hypotheses: H : Type u_3 real Hilbert space with 2 ≤ Module.rank ℝ H (equivalent to containing two orthonormal vectors, finite or infinite dimension), W : Type u_4 real Banach space with [Nontrivial W], max norm on H × W, bound ≤ √(243/343). Bridged by iff via WithLp.prodEquivₗᵢ and rank_iff. Proved in Main.lean via GenMain.lean."
+    },
+    {
+      "claim_id": "N2",
+      "is_main": true,
+      "informal_statement": "\\begin{theorem}[Upper bound, sum]\\label{thm:sum-upper} $\\np(H\\sone W) \\le c$. \\end{theorem}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_le",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_sum_le",
+      "lean_statement_sha256": "657aa9159c42a172a362eb6de880a4c5a7c1ca70fade6defdd611ce63a0ccf6a",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to thm:sum-upper under the standing hypotheses: H : Type u_3 real Hilbert with 2 ≤ Module.rank ℝ H, W : Type u_4 nontrivial real Banach space, ℓ₁ sum norm on WithLp 1 (H × W), bound ≤ √(243/343). Bridged by iff via refl and rank_iff. Proved in Main.lean via GenMain.lean."
+    },
+    {
+      "claim_id": "N3",
+      "is_main": true,
+      "informal_statement": "If $n(W) > 0$, then $\\np(H\\sinf W) = \\min\\{c, n(W)\\}$.",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_of_pos",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_sup_of_numericalIndex_pos",
+      "lean_statement_sha256": "0d2cd5254f793dc9fc79badc3de3411db4b782662ec1e451f4aa44b993ff5f38",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to thm:sup-pos under the standing hypotheses plus 0 < numericalIndex W: H : Type u_3 real Hilbert with 2 ≤ Module.rank ℝ H, W : Type u_4 nontrivial real Banach space with 0 < numericalIndex W, max norm on H × W, conclusion = min (√(243/343)) (numericalIndex W). Bridged by iff via WithLp.prodEquivₗᵢ, refl on W, and rank_iff. Non-vacuity witness (H = ℓ₂², W = ℝ via Index.numericalIndex_real) bound by kernel; proved in Main.lean via GenMain.lean / GenSup.lean."
+    },
+    {
+      "claim_id": "N4",
+      "is_main": true,
+      "informal_statement": "If $n(W) > 0$, then $\\np(H\\sone W) = \\min\\{c, n(W)\\}$.",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_of_pos",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_sum_of_numericalIndex_pos",
+      "lean_statement_sha256": "b938cf4e3fe23128e22b5002ff46de508ad759c253258c119f0035fdbe0e1342",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to thm:sum-pos under the standing hypotheses plus 0 < numericalIndex W: H : Type u_3 real Hilbert with 2 ≤ Module.rank ℝ H, W : Type u_4 nontrivial real Banach space with 0 < numericalIndex W, ℓ₁ sum norm on WithLp 1 (H × W), conclusion = min (√(243/343)) (numericalIndex W). Bridged by iff via refl and rank_iff. Non-vacuity witness (H = ℓ₂², W = ℝ via Index.numericalIndex_real) bound by kernel; proved in Main.lean via GenMain.lean / GenSum.lean."
+    },
+    {
+      "claim_id": "N5",
+      "is_main": true,
+      "informal_statement": "\\begin{theorem}[Hilbert $W$, sup sum]\\label{thm:sup-hilb} If $W$ is a real Hilbert space of any positive dimension, then $\\np(H\\sinf W) = c$. \\end{theorem}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_hilbert",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_sup_hilbert",
+      "lean_statement_sha256": "cb738d27fc0ced4d77b7bf2c285aa125319281f9fccb7b31d0c433306b0f1f25",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to thm:sup-hilb: H : Type u_3 real Hilbert with 2 ≤ Module.rank ℝ H, W : Type u_4 real Hilbert with [Nontrivial W] (equivalent to any positive dimension, including dim W = 1 and infinite dimensions), max norm on H × W, value √(243/343). Bridged by iff via WithLp.prodEquivₗᵢ and rank_iff. Proved in Main.lean via GenMain.lean / GenSup.lean."
+    },
+    {
+      "claim_id": "N6",
+      "is_main": true,
+      "informal_statement": "\\begin{theorem}[Hilbert $W$, sum]\\label{thm:sum-hilb} If $W$ is a real Hilbert space of any positive dimension, then $\\np(H\\sone W) = c$. \\end{theorem}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_hilbert",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_sum_hilbert",
+      "lean_statement_sha256": "2f1ae382f400a6e13114fc9b93bb84b2e99e958e070c2ee69ca69d09dab84b0c",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to thm:sum-hilb: H : Type u_3 real Hilbert with 2 ≤ Module.rank ℝ H, W : Type u_4 real Hilbert with [Nontrivial W], ℓ₁ sum norm on WithLp 1 (H × W), value √(243/343). Bridged by iff via refl and rank_iff. Proved in Main.lean via GenMain.lean / GenSum.lean."
+    },
+    {
+      "claim_id": "N7",
+      "is_main": true,
+      "informal_statement": "\\begin{corollary}[Plane and line]\\label{cor:plane-line} $\\np(\\ell_2^2\\sinf\\R) = \\np(\\ell_2^2\\sone\\R) = c$. \\end{corollary}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_line",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_ell2Two_real",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_plane_line",
+      "lean_statement_sha256": "d3eec656360865952e64c66ec48d4d1dd32a8658915af9634e4d71b4ca097f64",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Binder count is 0 (no non-vacuity witness needed). Exact match to cor:plane-line with E := EuclideanSpace ℝ (Fin 2), max norm on E × ℝ, ℓ₁ sum norm on WithLp 1 (E × ℝ), value √(243/343). Bridged by iff via WithLp.prodEquivₗᵢ (sup half) and refl (sum half). Proved in Main.lean via GenMain.lean. is_main aligned with the paper's main set (12 claims), lean-factory 2026-12-01 10:0xZ."
+    },
+    {
+      "claim_id": "N8",
+      "is_main": true,
+      "informal_statement": "For every $t \\in [0, c]$ there is a real Banach space $X$ with $n(X) = 0$ and $\\np(X) = t$. For $0 < t \\le c$ the space can be taken four-dimensional, and for $t = c$ three-dimensional. For $t = 0$ every such space is infinite-dimensional.",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_unconditional",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_range_of_index_zero",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.range_unconditional_imp_blind_range",
+      "lean_statement_sha256": "c7cf9c57f1c67f70dd4b86ee149da503ddaa4b6c5890c5bd51ba5004c28a4190",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Binder count is 0 (no non-vacuity witness needed). Exact, unconditional pure-kernel formalization of cor:range with zero external hypotheses: matches the four-way conclusion of frozen secondNumericalIndex_range character-for-character (t ∈ [0, c] nonzero real Banach space with Nontrivial X blocking the empty-infimum cheat at t = 0; 4D space via Module.finrank = 4 for t ∈ (0, c]; 3D space via Module.finrank = 3 for t = c; and universe-polymorphic finite-dimensional positivity ∀ X : Type u, [Nontrivial X] → FiniteDimensional ℝ X → 0 < secondNumericalIndex X). Proved in CitedE2.lean by applying secondNumericalIndex_range.{u} to twoDimNumericalIndexValues (CitedE1.lean, E1) and existsSecondNumericalIndexZero (CitedE2.lean, E2), while E3 (finite-dimensional positivity) is proved directly in IndexFinDim.lean. Gate bridge range_unconditional_imp_blind_range (commit 5b4002f) is a top-level one-way implication (Spec → blind) to the full conditional blind theorem secondNumericalIndex_range_of_index_zero (whose converse cannot be proved inside SpecEquiv.lean without importing the library to prove both blind citations, because Spec is strictly stronger). Companion theorem range_unconditional_iff_blind_range remains in SpecEquiv.lean and proves the full iff of the conclusions (its hb1, hb2 binders exist only so type_of% can strip the hypotheses off frozen SpecBlind, are never mathematically exploited by the proof, and are provably inhabited via CitedE1 and CitedE2 + equiv_exists_infiniteDimensional_secondNumericalIndex_eq_zero, while the blind-to-Spec Clause 4 converse soundly derives n(X) ≤ n'(X) for n(X) > 0 from the Spec definitions alone)."
+    },
+    {
+      "claim_id": "N8c",
+      "is_main": false,
+      "informal_statement": "For every $t \\in [0, c]$ there is a real Banach space $X$ with $n(X) = 0$ and $\\np(X) = t$. For $0 < t \\le c$ the space can be taken four-dimensional, and for $t = c$ three-dimensional. For $t = 0$ every such space is infinite-dimensional.",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_range_of_index_zero",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.range_imp_blind_range",
+      "lean_statement_sha256": "222afdf81c55e34afbae323155777fcce0bb434e8972be32f0074ccc3dcc768c",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Frozen conditional form, superseded by N8 (secondNumericalIndex_range_unconditional). Both leading binders (hE1 : TwoDimNumericalIndexValues and hE2 : ExistsSecondNumericalIndexZero) are now proved in Lean (CitedE1.lean: twoDimNumericalIndexValues; CitedE2.lean: existsSecondNumericalIndexZero), so this theorem has no remaining external hypotheses (assumptions = []) and both binders are jointly witnessed by Sanity.secondNumericalIndex_range_nonvacuous (⟨twoDimNumericalIndexValues, existsSecondNumericalIndexZero, trivial⟩); Sanity also retains twoDimNumericalIndexValues_shape_mutant and existsSecondNumericalIndexZero_guard_mutant. Bridge range_imp_blind_range remains a sound one-way implication (Spec → blind) because Spec has a weaker hypothesis on E2 and stronger Clause 4. Proved in Main.lean via IndexRange.lean and IndexFinDim.lean."
+    },
+    {
+      "claim_id": "N9",
+      "is_main": true,
+      "informal_statement": "For all $s, t$ with $c \\ge s \\ge t > 0$ there is a real Banach space $X$ with $n(X) = n(X^*) = 0$, $\\np(X) = s$ and $\\np(X^*) = t$.",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual",
+      "blind_theorem": "SecondNumericalIndexBlind2.secondNumericalIndex_space_and_dual",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_secondNumericalIndex_dual",
+      "lean_statement_sha256": "4f8185de99a479a0e491b4f206349b33051d317a7436b7488e2521175d147dcc",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual_order_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [
+        "SecondNumericalIndexOfRealHilbertSupAndS.NumericalIndexDualPairs"
+      ],
+      "notes": "Exact under its single atomic external-literature hypothesis (NumericalIndexDualPairs). Quantifies over all 0 < t ≤ s ≤ √(243/343) and produces a Type 0 real Banach space X with numericalIndex X = 0, numericalIndex (StrongDual ℝ X) = 0, secondNumericalIndex X = s, and secondNumericalIndex (StrongDual ℝ X) = t (0 < t ≤ s forces both X and StrongDual ℝ X to be Nontrivial, preventing empty-infimum zeros). Under ticket 52, leaving out the leading cited binder leaves the 5 order binders (s, t, 0 < t, t ≤ s, s ≤ c), witnessed by secondNumericalIndex_dual_order_nonvacuous (bound by kernel); Sanity also includes numericalIndexDualPairs_shape_mutant. Bridged by iff via unfolding (refl; StrongDual ℝ X is definitionally SpecBlind.Dual X). Proved in Main.lean via IndexRange.lean, IndexDual.lean, and IndexIsometry.lean."
+    },
+    {
+      "claim_id": "N10",
+      "is_main": false,
+      "informal_statement": "\\cite[Example~3.2]{klmm2016} gives an infinite-dimensional $X$ with $\\np(X) = 0$",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.exists_infiniteDimensional_secondNumericalIndex_eq_zero",
+      "blind_theorem": "SecondNumericalIndexBlind2.exists_infiniteDimensional_banach_secondNumericalIndex_eq_zero",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_exists_infiniteDimensional_secondNumericalIndex_eq_zero",
+      "lean_statement_sha256": "4f9c6749ae77474c9de5cf38fa90a487296b2257cfa1befd6f2c8be48efafefe",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Binder count is 0 (no non-vacuity witness needed). Exact unconditional formalization of theorem-v2.md Part 4 line 297 (KLMM16 Example 3.2, as used in the proof of cor:range): asserts existence of a Type 0 real Banach space (CompleteSpace X) with ¬ FiniteDimensional ℝ X (which strictly forces Nontrivial X, excluding the zero-space empty-infimum cheat) and secondNumericalIndex X = 0. Proved in CitedE2.lean via the ℓ₁-sum lp (fun k => Plane (s k)) 1 with n(Plane s_k) = 1/(k+1) (general theorem L1Sum.secondNumericalIndex_lp_one_eq_zero) and Index.secondNumericalIndex_pos_of_finiteDimensional (IndexFinDim.lean) for ¬ FiniteDimensional. Bridged by iff (equiv_exists_infiniteDimensional_secondNumericalIndex_eq_zero) to the locked blind addendum (session e79045df)."
+    },
+    {
+      "claim_id": "L14",
+      "is_main": false,
+      "informal_statement": "\\begin{lemma}[Rows of a sup sum]\\label{lem:rows} Let $X = Y\\sinf W$ for nonzero Banach spaces $Y, W$ and let $T\\in\\Lop(X)$. Put \\begin{align*} R_Y &= \\sup_{(y, y^*)\\in\\Pi(Y)} \\big(|y^*(T_{11}y)| + \\nrm{T_{12}^*y^*}\\big),\\\\ R_W &= \\sup_{(w, w^*)\\in\\Pi(W)} \\big(|w^*(T_{22}w)| + \\nrm{T_{21}^*w^*}\\big). \\end{align*} Then $v(T) = \\max\\{R_Y, R_W\\}$ and $\\nrm{T} = \\max\\{\\nrm{[T_{11}\\ T_{12}]}, \\nrm{[T_{21}\\ T_{22}]}\\}$, where $[T_{11}\\ T_{12}] : X\\to Y$ and $[T_{21}\\ T_{22}] : X \\to W$ are the rows of $T$. If $Z(X) = \\{\\operatorname{diag}(S, R) : S\\in Z(Y), R\\in Z(W)\\}$, then $\\qn{T} = \\max\\{N_Y, N_W\\}$ with \\[ N_Y = \\inf_{S\\in Z(Y)}\\nrm{[T_{11} - S\\ \\ T_{12}]},\\quad N_W = \\inf_{R\\in Z(W)}\\nrm{[T_{21}\\ \\ T_{22} - R]}. \\] \\end{lemma}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.supSum_rows",
+      "blind_theorem": "SecondNumericalIndexBlind2.lInfSum_rows",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_supSum_rows",
+      "lean_statement_sha256": "5bf2159f0a320be669353576f82a7eabbd99997bb188b4f6cdabce2657e7ab3a",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.supSum_rows_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Exact formalization of Draft 2 Lemma 14 (lem:rows) over universe-polymorphic nontrivial real Banach spaces Y : Type u_3, W : Type u_4 and T : (Y × W) →L[ℝ] (Y × W): v(T) = max(R_Y, R_W) via rowRadius (with f.comp C representing C* f), ‖T‖ = max ‖[T₁₁ T₁₂]‖ ‖[T₂₁ T₂₂]‖ via coprod relative to max norm, and conditional on Z(X) = {diag(S, R) : S ∈ Z(Y), R ∈ Z(W)}, quotientNorm T = max(N_Y, N_W). Bridged by full iff (equiv_supSum_rows) via WithLp.prodEquivₗᵢ conjugation and closed-unit-ball operator-norm identity; kernel-bound witness supSum_rows_nonvacuous (Y = W = ℝ, T = 0); proved in SupportingLemmas.lean."
+    },
+    {
+      "claim_id": "L15",
+      "is_main": false,
+      "informal_statement": "\\begin{lemma}[Columns of a sum]\\label{lem:cols} Let $X = Y\\sone W$ for nonzero Banach spaces $Y, W$ and let $T\\in\\Lop(X)$. Put \\begin{align*} C_Y &= \\sup_{(y, y^*)\\in\\Pi(Y)}\\big(|y^*(T_{11}y)| + \\nrm{T_{21}y}\\big),\\\\ C_W &= \\sup_{(w, w^*)\\in\\Pi(W)}\\big(|w^*(T_{22}w)| + \\nrm{T_{12}w}\\big). \\end{align*} Then $v(T) = \\max\\{C_Y, C_W\\}$ and $\\nrm{T}$ is the larger of the column norms $\\sup_{y\\in S_Y}(\\nrm{T_{11}y} + \\nrm{T_{21}y})$ and $\\sup_{w\\in S_W}(\\nrm{T_{12}w} + \\nrm{T_{22}w})$. If $Z(X) = \\{\\operatorname{diag}(S, R) : S\\in Z(Y), R\\in Z(W)\\}$, then $\\qn{T} = \\max\\{M_Y, M_W\\}$ with \\begin{align*} M_Y &= \\inf_{S\\in Z(Y)}\\sup_{y\\in S_Y}\\big(\\nrm{(T_{11} - S)y} + \\nrm{T_{21}y}\\big),\\\\ M_W &= \\inf_{R\\in Z(W)}\\sup_{w\\in S_W}\\big(\\nrm{T_{12}w} + \\nrm{(T_{22} - R)w}\\big). \\end{align*} \\end{lemma}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.oneSum_cols",
+      "blind_theorem": "SecondNumericalIndexBlind2.l1Sum_cols",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_oneSum_cols",
+      "lean_statement_sha256": "abe10ebc1f737ee4ad2669a8342b56e927c417f023ff83219f9f61059917fbce",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.oneSum_cols_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Exact formalization of Draft 2 Lemma 15 (lem:cols) over universe-polymorphic nontrivial real Banach spaces Y : Type u_3, W : Type u_4 and T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W): v(T) = max(C_Y, C_W) via colRadius, ‖T‖ = max of the two column norms via colNorm, and conditional on Z(X) = {diag(S, R)}, quotientNorm T = max(M_Y, M_W). Unbundled plain-function blocks oneBlock11..22 agree identically with bounded linear block evaluation. Bridged by full iff (equiv_oneSum_cols); kernel-bound witness oneSum_cols_nonvacuous (Y = W = ℝ, T = 0); proved in SupportingLemmas.lean."
+    },
+    {
+      "claim_id": "L16",
+      "is_main": false,
+      "informal_statement": "\\begin{lemma}[The Lie algebra of a sum]\\label{lem:lie} For nonzero Banach spaces $Y, W$ and $X = Y\\sinf W$ or $X = Y\\sone W$, \\[ Z(X) = \\{\\operatorname{diag}(S, R) : S\\in Z(Y),\\ R\\in Z(W)\\}. \\] \\end{lemma}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.lieAlgebra_supSum_oneSum",
+      "blind_theorem": "SecondNumericalIndexBlind2.zeroNumericalRadiusSet_sum",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_lieAlgebra_supSum_oneSum",
+      "lean_statement_sha256": "7d6bb165c0268ef6cd9979eca95050e9ec63ebb4619a0eac1d3de4e778611486",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.lieAlgebra_supSum_oneSum_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Exact formalization of Draft 2 Lemma 16 (lem:lie) over universe-polymorphic nontrivial real Banach spaces Y : Type u_3, W : Type u_4: characterizes Z(Y ⊕∞ W) and Z(Y ⊕₁ W) as the exact sets of block-diagonal operators diag(S, R) with S ∈ Z(Y), R ∈ Z(W) via IsSupDiag and IsOneDiag. Bridged by full iff (equiv_lieAlgebra_supSum_oneSum) via diagSetLInf_iff and diagSetL1_iff; kernel-bound witness lieAlgebra_supSum_oneSum_nonvacuous (Y = W = ℝ); proved in SupportingLemmas.lean."
+    },
+    {
+      "claim_id": "L17",
+      "is_main": false,
+      "informal_statement": "\\begin{lemma}[Numerical index zero]\\label{lem:index-zero} If $H$ is a real Hilbert space containing two orthonormal vectors and $W$ is a real Banach space, then $X = H\\sinf W$ and $X = H\\sone W$ satisfy $n(X) = n(X^*) = 0$. \\end{lemma}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex_hilbert_sum_eq_zero",
+      "blind_theorem": "SecondNumericalIndexBlind2.numericalIndex_sum_and_dual_eq_zero",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_numericalIndex_hilbert_sum_eq_zero",
+      "lean_statement_sha256": "a3544b9f0c402599ddf25839a660742b3b274f695f352e1c2f72ab1accc6a217",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex_hilbert_sum_eq_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Exact formalization of Draft 2 Lemma 17 (lem:index-zero): for H : Type u_2 real Hilbert space containing two orthonormal vectors and any real Banach space W : Type u_4 (faithfully omitting Nontrivial W, allowing W = {0}, while e₁ ∈ H forces all four spaces and duals to be nontrivial), proves n(H ⊕∞ W) = n((H ⊕∞ W)*) = n(H ⊕₁ W) = n((H ⊕₁ W)*) = 0 with StrongDual ℝ. Bridged by full iff (equiv_numericalIndex_hilbert_sum_eq_zero) using WithLp.prodEquivₗᵢ and SpecEquiv.dualIso; kernel-bound witness numericalIndex_hilbert_sum_eq_zero_nonvacuous (H = ℓ₂², W = ℝ); proved in SupportingLemmas.lean."
+    },
+    {
+      "claim_id": "L18",
+      "is_main": false,
+      "informal_statement": "For $0\\le r\\le 1$ put \\[ G(r) = \\frac{(5 - r)(r^2 - 2r - 1)^2}{4(3r + 1)}. \\] \\begin{lemma}[Scalar inequality]\\label{lem:scalar} For $0\\le r\\le 1$, \\[ \\frac{343}{243} - G(r) = \\frac{(3r - 1)^2(27r^3 - 225r^2 + 441r + 157)}{972(3r + 1)}, \\] and the cubic factor is positive on $[0, 1]$. Hence $G(r)\\le c^{-2}$, with equality only at $r = \\val{rStar}$. \\end{lemma}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.scalar_inequality",
+      "blind_theorem": "SecondNumericalIndexBlind2.scalarG_identity_and_bound",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_scalar_inequality",
+      "lean_statement_sha256": "300aa895b8f8bb55009b43a3d67d96a344464e5321cb41b3d0a333b49da47715",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.scalar_inequality_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Exact formalization of Draft 2 Lemma 18 (lem:scalar) on 0 ≤ r ≤ 1: states the rational gap identity for 343/243 - scalarG r, strict positivity of the cubic factor, scalarG r ≤ (√(243/343))⁻¹², and unique equality (scalarG r = c⁻² → r = 1/3). Although conjunct 4 is written as a one-way implication, conjunct 1 immediately implies attainment at r = 1/3, so equiv_scalar_inequality proves a full iff against SpecBlind.scalarG_identity_and_bound (which uses ↔). Kernel-bound witness scalar_inequality_nonvacuous (r = 1/3); Sanity also checks scalarG(1/3) = 343/243 and scalarG(0) ≠ 343/243; proved in SupportingLemmas.lean."
+    },
+    {
+      "claim_id": "L19",
+      "is_main": false,
+      "informal_statement": "\\begin{lemma}[Planar inequality]\\label{lem:planar} For every symmetric real $2\\times 2$ matrix $S$ and every $b\\in\\R^2$, \\[ \\max_{u\\in S^1}\\big(\\nrm{Su} + |\\ip{b}{u}|\\big) \\le c^{-1}\\max_{v\\in S^1}\\big|\\ip{Sv}{v} + \\ip{b}{v}\\big|. \\] \\end{lemma}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.planar_inequality",
+      "blind_theorem": "SecondNumericalIndexBlind2.planar_inequality",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_planar_inequality",
+      "lean_statement_sha256": "c1241609814fd35edbf965a5652aac2bf36d76776191f9c6a9959da5034eb857",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.planar_inequality_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Exact formalization of Draft 2 Lemma 19 (lem:planar) on EuclideanSpace ℝ (Fin 2): for every symmetric ℝ-linear map S (∀ x y, ⟪S x, y⟫ = ⟪x, S y⟫) and b ∈ ℝ², bounds sSup_{‖u‖=1}(‖S u‖ + |⟪b, u⟫|) by c⁻¹ * sSup_{‖v‖=1} |⟪S v, v⟫ + ⟪b, v⟫| (single absolute value on RHS; compact S¹ makes sSup equal to max). Bridged by full iff (equiv_planar_inequality) via the bijection between symmetric linear endomorphisms of ℓ₂² and symmetric real 2×2 matrices (Matrix.IsSymm) in the standard basis; kernel-bound witness planar_inequality_nonvacuous (S = 0, b = 0); proved in SupportingLemmas.lean."
+    },
+    {
+      "claim_id": "L20",
+      "is_main": false,
+      "informal_statement": "\\begin{lemma}[Hilbert row]\\label{lem:hilbert-row} Let $H$ be a real Hilbert space of dimension at least two, $A\\in\\Lop(H)$ and $S = (A + A^*)/2$. Let $\\Phi\\subset H^*$ be nonempty, symmetric ($\\varphi\\in\\Phi$ implies $-\\varphi\\in\\Phi$) and bounded, and put $q(u) = \\sup_{\\varphi\\in\\Phi}\\varphi(u)$. Then \\[ \\sup_{u\\in S_H}\\big(\\nrm{Su} + q(u)\\big)\\le c^{-1} \\sup_{u\\in S_H}\\big(|\\ip{Au}{u}| + q(u)\\big). \\] \\end{lemma}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.hilbert_row_inequality",
+      "blind_theorem": "SecondNumericalIndexBlind2.hilbert_row_inequality",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_hilbert_row_inequality",
+      "lean_statement_sha256": "2aec9794cc40a5968293696da4993a931e81534b0f67c89692d847a81f09b59f",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.hilbert_row_inequality_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Exact formalization of Draft 2 Lemma 20 (lem:hilbert-row) over universe-polymorphic real Hilbert space H : Type u_2 with 2 ≤ Module.rank ℝ H, A ∈ L(H), symmetric part S = 2⁻¹ • (A + adjoint A), and nonempty symmetric bounded Φ ⊆ H* (Bornology.IsBounded Φ) with dualSetSup Φ u = sSup_{φ ∈ Φ} φ u (no absolute value, verified by Sanity.dualSetSup_singleton_neg_ne_one). Bridged by full iff (equiv_hilbert_row_inequality); kernel-bound witness hilbert_row_inequality_nonvacuous (H = ℓ₂², A = S = 0, Φ = {0}); proved in SupportingLemmas.lean."
+    },
+    {
+      "claim_id": "L21",
+      "is_main": false,
+      "informal_statement": "\\begin{lemma}[Folding]\\label{lem:fold} Let $Y$ and $W$ be Banach spaces with $n(W) > 0$ and $T\\in\\Lop(Y\\times W)$. \\begin{enumerate} \\item In $Y\\sinf W$, $R_W\\ge n(W)\\nrm{[T_{21}\\ T_{22}]}$. \\item In $Y\\sone W$, $C_W\\ge n(W)\\sup_{w\\in S_W}(\\nrm{T_{12}w} + \\nrm{T_{22}w})$. \\end{enumerate} \\end{lemma}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.folding_supSum_oneSum",
+      "blind_theorem": "SecondNumericalIndexBlind2.folding_inequality",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_folding_supSum_oneSum",
+      "lean_statement_sha256": "24a8a1bea9858eda3aa31c1320b18e473fa1eef37875eab51365f7c71c2283ff",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.folding_supSum_oneSum_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Exact formalization of Draft 2 Lemma 21 (lem:fold) over universe-polymorphic real Banach spaces Y : Type u_3, W : Type u_4 with 0 < numericalIndex W (which automatically forces Nontrivial W while allowing arbitrary Banach Y): proves both R_W ≥ n(W) ‖[T₂₁ T₂₂]‖ on Y ⊕∞ W and C_W ≥ n(W) sup_{w ∈ S_W}(‖T₁₂ w‖ + ‖T₂₂ w‖) on Y ⊕₁ W for every bounded operator T. Bridged by full iff (equiv_folding_supSum_oneSum); kernel-bound witness folding_supSum_oneSum_nonvacuous (Y = W = ℝ, n(ℝ) = 1 > 0); proved in SupportingLemmas.lean."
+    },
+    {
+      "claim_id": "L22",
+      "is_main": false,
+      "informal_statement": "Fix orthonormal $e_1, e_2\\in H$, a unit vector $w_1\\in W$ and $w_1^*\\in S_{W^*}$ with $w_1^*(w_1) = 1$. Let $Ay = 7\\ip{y}{e_1}e_1 - \\ip{y}{e_2}e_2$ and define \\begin{align*} T(y, w) &= \\big(Ay + 8w_1^*(w)e_2,\\ 0\\big) &&\\text{on } H\\sinf W,\\\\ T'(y, w) &= \\big(Ay,\\ 8\\ip{y}{e_2}w_1\\big) &&\\text{on } H\\sone W. \\end{align*} The cross block is rank one, as for the operators of \\cite[Example~5.6]{klmm2016}. Here $T_{12}^*u = 8\\ip{u}{e_2}w_1^*$ and $T'_{21}u = 8\\ip{u}{e_2}w_1$, so in both sums the $H$-part has cross term $8|u_2|$, with $u_i = \\ip{u}{e_i}$, and the $W$-row (or $W$-column) is zero. \\begin{lemma}[Witness]\\label{lem:witness} In $X = H\\sinf W$ and in $X = H\\sone W$, $v(T) = v(T') = \\val{witnessRadius}$ and $\\qn{T} = \\qn{T'} = \\val{quotientNorm} = 7\\sqrt{\\tfrac{7}{3}}$. Hence $\\np(X)\\le c$. \\end{lemma}",
+      "lean_theorem": "SecondNumericalIndexOfRealHilbertSupAndS.witness_supSum_oneSum",
+      "blind_theorem": "SecondNumericalIndexBlind2.witness_operators",
+      "equiv_bridge": "SecondNumericalIndexOfRealHilbertSupAndS.equiv_witness_supSum_oneSum",
+      "lean_statement_sha256": "590e5ec95d5c621aba343e8611bd62e1aee54c561c0016f7a431b94bd2603494",
+      "nonvacuous_witness": "SecondNumericalIndexOfRealHilbertSupAndS.witness_supSum_oneSum_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "assumptions": [],
+      "notes": "Exact formalization of Draft 2 Lemma 22 (lem:witness) over universe-polymorphic real Hilbert H : Type u_2 and real Banach W : Type u_4: for orthonormal e₁, e₂ ∈ H, norming pair (w₁, w₁*) of W, and bounded operators T on H ⊕∞ W and T' on H ⊕₁ W matching the explicit rank-one-cross formulas, proves v(T) = v(T') = 9, ‖T + Z‖ = ‖T' + Z‖ = 7√21/3 = 7√(7/3), and n'(H ⊕∞ W) ≤ c, n'(H ⊕₁ W) ≤ c. Although Spec universally quantifies (T, hT) and (T', hT') whereas SpecBlind existentially quantifies them, equiv_witness_supSum_oneSum explicitly constructs bounded finite-rank CLMs Ts, T' for arbitrary H, W, e₁, e₂, w₁, w₁' and proves a full iff (non-vacuity also witnessed by Sanity.witness_supSum_oneSum_nonvacuous); proved in SupportingLemmas.lean."
+    }
+  ],
+  "external_hypotheses": [
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.NumericalIndexDualPairs",
+      "class": "external_literature_not_in_mathlib",
+      "atomic": true,
+      "citation": "Kim, Lee, Martín, and Merí (2016), Example 2.6 (\\cite[Example~2.6]{klmm2016}), constructed via Martín (2008), Proposition 4.2 (\\cite[Proposition~4.2]{martin2008}) and Martín and Payá (2000), Proposition 1 (\\cite[Proposition~1]{martinpaya2000}).",
+      "barrier": "Mathlib lacks Banach-space numerical-index theory for spaces and duals, specifically Martín (2008, Proposition 4.2) constructing a real Banach space X(E) with n(X(E)) = 1 and n(X(E)*) = n(E), the c_0/ℓ_∞ direct-sum numerical-index formula of Martín and Payá (2000, Proposition 1), and DMPW (1970, Theorem 3.6) realizing arbitrary prescribed 2D numerical indices s, t ∈ (0, c].",
+      "used_by": [
+        "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual"
+      ]
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.NumericalIndexDualPairs",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343; no integer truncation and no division-by-zero junk value.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.NumericalIndexDualPairs",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0, never triggering the Real.sqrt x = 0 for x ≤ 0 junk branch.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.TwoDimNumericalIndexValues",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.TwoDimNumericalIndexValues",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.index_constant_closed_form",
+      "justification": "Both divisions (243 / 343 and 9 * Real.sqrt 21 / 49) are real divisions (HDiv.hDiv at Real) with explicit nonzero constant denominators 343 and 49.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.index_constant_closed_form",
+      "justification": "Real.sqrt is applied only to the strictly positive real constants 243 / 343 > 0 and 21 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex",
+      "justification": "InfSet.sInf on ℝ is applied to {numericalRadius T : ‖T‖ = 1}. Every element is ≥ 0 (bounded below by 0); on every nontrivial real normed space, id has ‖id‖ = 1 so the set is nonempty and sInf computes the genuine real infimum. On a subsingleton zero space sInf ∅ = 0, which is excluded in every theorem and cited Prop using numericalIndex (via [Nontrivial], positive finrank, or a strictly positive index equality).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius",
+      "justification": "SupSet.sSup on ℝ is applied to {|f (T x)| : IsNormingPair x f}. Every element lies in [0, ‖T‖] (always bounded above), and on every nontrivial real normed space Hahn–Banach gives a norming pair (nonempty), so sSup computes the genuine real supremum. All theorem spaces are nontrivial.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm",
+      "justification": "InfSet.sInf on ℝ is applied to {‖T - K‖ : numericalRadius K = 0}. Every element is ≥ 0 (bounded below by 0) and K = 0 always satisfies numericalRadius 0 = 0, so the set is unconditionally nonempty even on the zero space. Neither junk branch of Real.sInf can ever trigger.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex",
+      "justification": "InfSet.sInf on ℝ is applied to {numericalRadius T : quotientNorm T = 1}. Every element is ≥ 0 (bounded below by 0); on every nontrivial real normed space, quotientNorm id = 1 so 1 belongs to the set (nonempty) and sInf computes the genuine real infimum. The zero-space sInf ∅ = 0 branch is excluded in every theorem and cited Prop (via 2 ≤ rank, [Nontrivial], positive finrank, concrete nonzero spaces, or a strictly positive secondNumericalIndex equality).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_complex_pair",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_complex_pair",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_line",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_line",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_pair",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_pair",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_unconditional",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_unconditional",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_pair",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_pair",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_pair",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_pair",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexBlind2.c",
+      "justification": "Real division 243 / 343 (HDiv.hDiv at Real) has explicit nonzero constant denominator 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.c",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexBlind2.c_eq_closed_form",
+      "justification": "Real division 9 * Real.sqrt 21 / 49 (HDiv.hDiv at Real) has explicit nonzero constant denominator 49.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.c_eq_closed_form",
+      "justification": "Real.sqrt is applied only to the strictly positive real constant 21 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.numericalRadius",
+      "justification": "Same sSup over norming pairs as Spec.numericalRadius (via Set.image): bounded above by ‖T‖ and nonempty on every nontrivial real normed space; all blind theorem spaces are nontrivial.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.quotientNorm",
+      "justification": "Same sInf over zeroNumericalRadiusSet X as Spec.quotientNorm: bounded below by 0 and unconditionally nonempty via K = 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.numericalIndex",
+      "justification": "Same sInf over {T | ‖T‖ = 1} as Spec.numericalIndex: bounded below by 0 and nonempty via id on every nontrivial space; all blind theorems and cited Props exclude subsingletons.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.secondNumericalIndex",
+      "justification": "Same sInf over {T | quotientNorm T = 1} as Spec.secondNumericalIndex: bounded below by 0 and nonempty via id on every nontrivial space; all blind theorems and cited Props exclude subsingletons.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexBlind2.hilbert_row_inequality",
+      "justification": "Real division (1 : ℝ) / 2 and real inversion c⁻¹ have explicit strictly positive denominators 2 and c = √(243 / 343) > 0; no integer truncation and no division by zero.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.hilbert_row_inequality",
+      "justification": "SupSet.sSup on ℝ is applied to {φ u | φ ∈ Φ} (nonempty by hΦ_nonempty and bounded above by hΦ_bdd) and to the two unit-sphere sets over {u : H | ‖u‖ = 1} (nonempty from 2 ≤ Module.rank ℝ H and bounded above from boundedness of A, S, Φ); neither junk branch of Real.sSup can trigger.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.l1Col1Norm",
+      "justification": "SupSet.sSup on ℝ is applied to {‖T₁₁ y‖ + ‖T₂₁ y‖ | ‖y‖ = 1}. Every value is bounded above by ‖T‖ for bounded linear T, and on every nontrivial space Y (assumed in l1Sum_cols) the unit sphere is nonempty.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.l1Col2Norm",
+      "justification": "SupSet.sSup on ℝ is applied to {‖T₁₂ w‖ + ‖T₂₂ w‖ | ‖w‖ = 1}. Every value is bounded above by ‖T‖ for bounded linear T, and on every nontrivial space W (assumed in l1Sum_cols and forced by 0 < numericalIndex W in folding_inequality) the unit sphere is nonempty.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.l1ColW",
+      "justification": "SupSet.sSup on ℝ is applied over normingPairs W to |w*(T₂₂ w)| + ‖T₁₂ w‖. Bounded above by ‖T‖ for bounded linear T, and nonempty on every nontrivial W (assumed in l1Sum_cols and forced by 0 < numericalIndex W in folding_inequality) via Hahn–Banach.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.l1ColY",
+      "justification": "SupSet.sSup on ℝ is applied over normingPairs Y to |y*(T₁₁ y)| + ‖T₂₁ y‖. Bounded above by ‖T‖ for bounded linear T, and nonempty on every nontrivial Y (assumed in l1Sum_cols) via Hahn–Banach.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.l1ShiftedCol1Norm",
+      "justification": "SupSet.sSup on ℝ is applied over {y : Y | ‖y‖ = 1} to ‖(T₁₁ - S) y‖ + ‖T₂₁ y‖. Bounded above by ‖T‖ + ‖S‖ for bounded linear T, S, and nonempty on every nontrivial Y (assumed in l1Sum_cols).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.l1ShiftedCol2Norm",
+      "justification": "SupSet.sSup on ℝ is applied over {w : W | ‖w‖ = 1} to ‖T₁₂ w‖ + ‖(T₂₂ - R) w‖. Bounded above by ‖T‖ + ‖R‖ for bounded linear T, R, and nonempty on every nontrivial W (assumed in l1Sum_cols).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.l1Sum_cols",
+      "justification": "InfSet.sInf on ℝ is applied to shifted column norms over zeroNumericalRadiusSet Y and zeroNumericalRadiusSet W. Both sets are always nonempty (0 ∈ zeroNumericalRadiusSet) and bounded below by 0, so neither junk branch of Real.sInf can trigger.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.lInfRow1Norm",
+      "justification": "SupSet.sSup on ℝ is applied over the closed unit ball {x | ‖x‖ ≤ 1} (always nonempty since 0 belongs to it) to ‖(T x).1‖, which is always bounded above by ‖T‖; neither junk branch of Real.sSup can trigger.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.lInfRow2Norm",
+      "justification": "SupSet.sSup on ℝ is applied over the closed unit ball {x | ‖x‖ ≤ 1} (always nonempty via x = 0) to ‖(T x).2‖, which is always bounded above by ‖T‖; neither junk branch of Real.sSup can trigger.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.lInfRowW",
+      "justification": "SupSet.sSup on ℝ is applied to the inner closed-unit-ball supremum (always nonempty via y = 0 and bounded by ‖T‖) and outer normingPairs W supremum (bounded by ‖T‖, nonempty on every nontrivial W in lInfSum_rows and folding_inequality via Hahn–Banach).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.lInfRowY",
+      "justification": "SupSet.sSup on ℝ is applied to the inner closed-unit-ball supremum (always nonempty via w = 0 and bounded by ‖T‖) and outer normingPairs Y supremum (bounded by ‖T‖, nonempty on every nontrivial Y in lInfSum_rows via Hahn–Banach).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.lInfShiftedRow1Norm",
+      "justification": "SupSet.sSup on ℝ is applied over the closed unit ball {x | ‖x‖ ≤ 1} (always nonempty via x = 0) to ‖(T x).1 - S x.1‖, always bounded above by ‖T‖ + ‖S‖; neither junk branch of Real.sSup can trigger.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.lInfShiftedRow2Norm",
+      "justification": "SupSet.sSup on ℝ is applied over the closed unit ball {x | ‖x‖ ≤ 1} (always nonempty via x = 0) to ‖(T x).2 - R x.2‖, always bounded above by ‖T‖ + ‖R‖; neither junk branch of Real.sSup can trigger.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.lInfSum_rows",
+      "justification": "InfSet.sInf on ℝ is applied to shifted row norms over zeroNumericalRadiusSet Y and zeroNumericalRadiusSet W. Both sets are always nonempty (0 ∈ zeroNumericalRadiusSet) and bounded below by 0, so neither junk branch of Real.sInf can trigger.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexBlind2.planar_inequality",
+      "justification": "Real inversion c⁻¹ (Inv.inv at Real) inverts the strictly positive constant c = √(243 / 343) > 0; never divides by zero.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.planar_inequality",
+      "justification": "SupSet.sSup on ℝ is applied to continuous functions on the compact nonempty unit circle {u : Ell2Two | ‖u‖ = 1}; both sets are nonempty and bounded above (attaining their maxima), so neither junk branch of Real.sSup triggers.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexBlind2.scalarG",
+      "justification": "Real division (HDiv.hDiv at Real) by 4 * (3 * r + 1). On the theorem domain 0 ≤ r ≤ 1, 4 * (3 * r + 1) ≥ 4 > 0, so division by zero (at r = -1/3) never occurs on the domain of scalarG_identity_and_bound.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexBlind2.scalarG_identity_and_bound",
+      "justification": "All real divisions and inversions (343 / 243, / (972 * (3 * r + 1)), (c ^ 2)⁻¹, (1 : ℝ) / 3) have strictly positive denominators on 0 ≤ r ≤ 1 (972 * (3 * r + 1) ≥ 972 > 0, c² = 243 / 343 > 0).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexBlind2.witness_operators",
+      "justification": "Real divisions 7 * Real.sqrt 21 / 3 and 7 / 3 (HDiv.hDiv at Real) have explicit nonzero constant denominator 3.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexBlind2.witness_operators",
+      "justification": "Real.sqrt is applied only to strictly positive real constants 21 > 0 and 7 / 3 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.colNorm",
+      "justification": "SupSet.sSup on ℝ is applied to {‖P x‖ + ‖Q x‖ | ‖x‖ = 1}. In every theorem invoking colNorm (oneSum_cols, folding_supSum_oneSum), the domain space is nontrivial (nonempty unit sphere) and P, Q come from bounded linear operators T, S, R (bounded above by ‖T‖ + ‖S‖ or ‖T‖ + ‖R‖).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.colRadius",
+      "justification": "SupSet.sSup on ℝ is applied to {|f (D x)| + ‖C x‖ | IsNormingPair x f}. In every theorem invoking colRadius (oneSum_cols, folding_supSum_oneSum), the space is nontrivial (Hahn–Banach gives a norming pair, nonempty) and D, C are blocks of bounded linear T (bounded above by ‖T‖).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.dualSetSup",
+      "justification": "SupSet.sSup on ℝ is applied to {φ u | φ ∈ Φ}. In hilbert_row_inequality, Φ is explicitly Φ.Nonempty and Bornology.IsBounded Φ, guaranteeing nonemptiness and an upper bound for every u : H.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.hilbert_row_inequality",
+      "justification": "Real inversion (2 : ℝ)⁻¹, real division 243 / 343, and real inversion (Real.sqrt (243 / 343))⁻¹ have explicit strictly positive denominators 2, 343, and √(243 / 343) > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.hilbert_row_inequality",
+      "justification": "Real.sqrt is applied only to strictly positive 243 / 343 > 0; both SupSet.sSup expressions range over {u : H | ‖u‖ = 1} (nonempty by 2 ≤ Module.rank ℝ H) of functions bounded above by ‖S‖ / ‖A‖ and the uniform bound on Φ.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.oneSum_cols",
+      "justification": "InfSet.sInf on ℝ is applied to shifted column norms over {S | numericalRadius S = 0} and {R | numericalRadius R = 0}. Both sets are nonempty (S = 0, R = 0 have numericalRadius 0 = 0) and bounded below by 0 (colNorm ≥ 0).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.planar_inequality",
+      "justification": "Real division 243 / 343 and real inversion (Real.sqrt (243 / 343))⁻¹ have strictly positive denominators 343 and √(243 / 343) > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.planar_inequality",
+      "justification": "Real.sqrt is applied only to strictly positive 243 / 343 > 0; both SupSet.sSup expressions evaluate continuous functions over the compact nonempty unit circle {u : EuclideanSpace ℝ (Fin 2) | ‖u‖ = 1}, attaining their maxima.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.rowRadius",
+      "justification": "SupSet.sSup on ℝ is applied to {|f (D x)| + ‖f.comp C‖ | IsNormingPair x f}. Always bounded above by ‖D‖ + ‖C‖ for continuous linear D, C, and nonempty via Hahn–Banach on every nontrivial space (assumed in supSum_rows and forced by 0 < numericalIndex W in folding_supSum_oneSum).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.scalarG",
+      "justification": "Real division (HDiv.hDiv at Real) by 4 * (3 * r + 1). On the theorem domain 0 ≤ r ≤ 1, 4 * (3 * r + 1) ≥ 4 > 0, so division by zero (at r = -1/3) never occurs on the domain of scalar_inequality.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.scalar_inequality",
+      "justification": "All real divisions and inversions (343 / 243, / (972 * (3 * r + 1)), 243 / 343, (Real.sqrt (243 / 343))⁻¹, 1 / 3) have strictly positive denominators on 0 ≤ r ≤ 1 (972 * (3 * r + 1) ≥ 972 > 0, √(243 / 343) > 0).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.scalar_inequality",
+      "justification": "Real.sqrt is applied only to strictly positive 243 / 343 > 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.supSum_rows",
+      "justification": "InfSet.sInf on ℝ is applied to shifted row operator norms over {S | numericalRadius S = 0} and {R | numericalRadius R = 0}. Both sets are nonempty (S = 0, R = 0) and bounded below by 0 (operator norms are ≥ 0).",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.witness_supSum_oneSum",
+      "justification": "Real divisions 7 * Real.sqrt 21 / 3, 7 / 3, and 243 / 343 (HDiv.hDiv at Real) have explicit nonzero constant denominators 3 and 343.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.witness_supSum_oneSum",
+      "justification": "Real.sqrt is applied only to strictly positive real constants 21 > 0, 7 / 3 > 0, and 243 / 343 > 0.",
+      "blocking": false
+    }
+  ],
+  "backtranslation": {
+    "path": "audit/backtranslation.json",
+    "sha256": "a22e083aa2425ddd4ad68fbae9e92be52ae713c47d6cbcffe0bca23ad4123595",
+    "packet_sha256": "fa2223d4e0dbbc22fa17ef4ed750e588b4847f9db1cee1df2fabe40910270d1b",
+    "model": "gemini-4-neon-xhigh",
+    "family": "google",
+    "notes": "Fresh locked back-translation of the rebuilt 25-theorem / 23-definition FA01 Advisory A3 packet by Google session ff7a21b4-89e5-4cc8-9a1f-92a148449909 (ff7a21b4), superseding session 529f7593 on the 16-theorem packet f32471b3 and session adb52225 on the 14-theorem packet 5d342668.",
+    "agreement": "Full mathematical agreement between the blind kernel-packet back-translation (session ff7a21b4) and theorem-v3.md across all 23 Spec definitions (5 core defs, 3 Props, 15 supporting-lemma helpers) and all 25 Spec theorems (C1–C5, N1–N8, N8c, N9, N10, and Draft 2 supporting Lemmas L14–L22). Non-blocking structural observations surfaced by comparison: (1) on L15/L21, oneBlock11..22 return unbundled plain functions rather than ContinuousLinearMaps (harmless because T is a bounded CLM and colRadius/colNorm agree with SpecBlind via iff); (2) on L16, despite the paper title 'Lie algebra of a sum', the formal statement is purely the set equality characterizing Z(X) (matching the paper's displayed equation verbatim); (3) on L18 (scalar_inequality), conjunct 4 states unique equality as a one-way implication G(r) = c⁻² → r = 1/3 rather than ↔, which is logically equivalent because conjunct 1 yields attainment at r = 1/3 (proved via equiv_scalar_inequality); (4) on L19 (planar_inequality), S is an algebraic symmetric LinearMap on EuclideanSpace ℝ (Fin 2) rather than a Matrix.IsSymm (bijectively bridged by equiv_planar_inequality); (5) on L22 (witness_supSum_oneSum), T and T' are universally quantified with pointwise defining equations rather than existentially quantified (proved iff-equivalent by equiv_witness_supSum_oneSum via explicit finite-rank CLM construction, and witnessed non-vacuous in Sanity); (6) earlier observations on N8c, Type 0 existentials, and standard Mathlib instances remain unchanged and non-blocking."
+  },
+  "reading_choices": [
+    {
+      "choice": "The dual X* is encoded as StrongDual ℝ X.",
+      "verdict": "accepted",
+      "notes": "In Mathlib, StrongDual ℝ X is definitionally X →L[ℝ] ℝ with the dual operator norm, matching the continuous real Banach dual X* exactly and agreeing definitionally with SpecBlind's Dual X."
+    },
+    {
+      "choice": "Four- and three-dimensional in N8 (and two-dimensional in TwoDimNumericalIndexValues) are encoded via Module.finrank ℝ X = k.",
+      "verdict": "accepted",
+      "notes": "Because k ∈ {2, 3, 4} is nonzero and Module.finrank returns 0 on both the zero space and infinite-dimensional spaces, Module.finrank ℝ X = k implies FiniteDimensional ℝ X, Nontrivial X, and (over ℝ) CompleteSpace X; equivalent to SpecBlind's explicit conjunction."
+    },
+    {
+      "choice": "N8's t = 0 clause and ExistsSecondNumericalIndexZero require Nontrivial X.",
+      "verdict": "accepted",
+      "notes": "Essential guard: without Nontrivial X, the zero space Unit satisfies numericalIndex Unit = secondNumericalIndex Unit = 0 via Real.sInf_empty = 0, making ExistsSecondNumericalIndexZero and N8's t = 0 case vacuously satisfiable (confirmed by Sanity.existsSecondNumericalIndexZero_guard_mutant) and falsifying N8 Clause 4."
+    },
+    {
+      "choice": "Each cited Prop is restricted to the parameter range its corollary uses ((0, c] for TwoDimNumericalIndexValues, 0 < t ≤ s ≤ c for NumericalIndexDualPairs).",
+      "verdict": "accepted",
+      "notes": "Strictly weaker than the published results on [0, 1], matches the exact domains invoked in Part 4, makes N8 and N9 strictly stronger, and was independently adopted by SpecBlind.lean. TwoDimNumericalIndexValues has since been proved in full on [0, 1] in CitedE1.lean."
+    },
+    {
+      "choice": "L15/L21 ℓ₁-sum block extractors oneBlock11..22 are unbundled plain functions (Y → Y, etc.) rather than ContinuousLinearMaps, and colRadius/colNorm accept plain functions.",
+      "verdict": "accepted",
+      "notes": "Because every call site (oneSum_cols, folding_supSum_oneSum) feeds blocks extracted from a ContinuousLinearMap T on WithLp 1 (Y × W) and bounded S/R, all suprema are bounded above and agree definitionally with SpecBlind's block expressions (bridged by iff in equiv_oneSum_cols and equiv_folding_supSum_oneSum)."
+    },
+    {
+      "choice": "L19 (planar_inequality) quantifies over symmetric ℝ-linear maps S : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2) (∀ x y, ⟪S x, y⟫ = ⟪x, S y⟫) rather than symmetric 2 × 2 matrices Matrix.IsSymm.",
+      "verdict": "accepted",
+      "notes": "On finite-dimensional EuclideanSpace ℝ (Fin 2), symmetric ℝ-linear maps correspond bijectively to real symmetric 2 × 2 matrices in the standard orthonormal basis; equiv_planar_inequality proves full iff equivalence with SpecBlind's Matrix.IsSymm formulation."
+    },
+    {
+      "choice": "L18 (scalar_inequality) states unique equality as the one-way implication (scalarG r = c⁻² → r = 1 / 3) rather than ↔.",
+      "verdict": "accepted",
+      "notes": "Conjunct 1 gives the exact factored rational identity for 343 / 243 - scalarG r with factor (3 * r - 1)², which immediately yields scalarG (1 / 3) = 343 / 243 = c⁻²; equiv_scalar_inequality proves full iff equivalence with SpecBlind's ↔ formulation."
+    },
+    {
+      "choice": "L22 (witness_supSum_oneSum) universally quantifies continuous linear operators T, T' satisfying the explicit rank-one-cross formulas rather than existentially asserting ∃ T, ∃ T'.",
+      "verdict": "accepted",
+      "notes": "For any real Hilbert H, real Banach W, orthonormal e₁, e₂ ∈ H, and norming pair (w₁, w₁*) of W, bounded finite-rank CLMs obeying hT and hT' exist and are unique; equiv_witness_supSum_oneSum constructs them in full generality to prove ↔ equivalence with SpecBlind.witness_operators, and Sanity.witness_supSum_oneSum_nonvacuous witnesses non-vacuity."
+    }
+  ]
+}

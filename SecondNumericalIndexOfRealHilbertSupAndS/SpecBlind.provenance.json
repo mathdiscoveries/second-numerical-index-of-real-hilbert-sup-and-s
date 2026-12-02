@@ -1,0 +1,214 @@
+{
+  "model": "Gemini 4 Neon (XHigh)",
+  "family": "google",
+  "role": "lean-spec-blind",
+  "inputs_sha256": {
+    "statements.tex": "3be96c0d0d161d2d8b4c82e1e7d5b28a14e095122ebe08a4e6df3a2ac1ef3415",
+    "definitions.tex": "bd084cd4bca25327bcdfa3458f6f9b9a87b6a36f1eef51568a9936019c2f33c9",
+    "corollary-proofs.tex": "6cd5ef1ca5c379ea49c92ef0d32304731d6903ad002bfc5f29f1102f1fb0f852"
+  },
+  "specblind_lean_sha256": "a65a423af14715f87d5c1dd37bcbb7d7d67bb1d6cc70ced2c849f5b9b0059a58",
+  "theorems": [
+    "SecondNumericalIndexBlind2.c_eq_closed_form",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_le",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_le",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_of_pos",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_of_pos",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_hilbert",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_hilbert",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_self",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_self",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_complex_pair",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_ell2Two_real",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_range_of_index_zero",
+    "SecondNumericalIndexBlind2.secondNumericalIndex_space_and_dual"
+  ],
+  "claim_map": {
+    "thm:sup-upper": "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_le",
+    "thm:sum-upper": "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_le",
+    "thm:sup-pos": "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_of_pos",
+    "thm:sum-pos": "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_of_pos",
+    "thm:sup-hilb": "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_hilbert",
+    "thm:sum-hilb": "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_hilbert",
+    "cor:fa01-sup": "SecondNumericalIndexBlind2.secondNumericalIndex_lInfSum_self",
+    "cor:fa01-sum": "SecondNumericalIndexBlind2.secondNumericalIndex_l1Sum_self",
+    "cor:plane-pair": "SecondNumericalIndexBlind2.secondNumericalIndex_complex_pair",
+    "lem:c-closed": "SecondNumericalIndexBlind2.c_eq_closed_form",
+    "cor:plane-line": "SecondNumericalIndexBlind2.secondNumericalIndex_ell2Two_real",
+    "cor:range": "SecondNumericalIndexBlind2.secondNumericalIndex_range_of_index_zero",
+    "cor:dual": "SecondNumericalIndexBlind2.secondNumericalIndex_space_and_dual"
+  },
+  "cited_hypotheses": {
+    "SecondNumericalIndexBlind2.ExistsTwoDimWithNumericalIndex": "\\cite[Proposition~2.1]{klmm2016}, quoting \\cite[Theorem~3.6]{dmpw1970}",
+    "SecondNumericalIndexBlind2.ExistsInfDimSecondNumericalIndexZero": "\\cite[Example~3.2]{klmm2016}, built from the space of \\cite[Example~3(b)]{martinpaya2000}",
+    "SecondNumericalIndexBlind2.ExistsBanachWithDualNumericalIndices": "\\cite[Example~2.6]{klmm2016} (with construction noted from \\cite[Proposition~4.2]{martin2008} and \\cite[Proposition~1]{martinpaya2000})"
+  },
+  "definitions": [
+    "SecondNumericalIndexBlind2.c",
+    "SecondNumericalIndexBlind2.Dual",
+    "SecondNumericalIndexBlind2.LInfSum",
+    "SecondNumericalIndexBlind2.L1Sum",
+    "SecondNumericalIndexBlind2.Ell2Two",
+    "SecondNumericalIndexBlind2.normingPairs",
+    "SecondNumericalIndexBlind2.numericalRadius",
+    "SecondNumericalIndexBlind2.zeroNumericalRadiusSet",
+    "SecondNumericalIndexBlind2.quotientNorm",
+    "SecondNumericalIndexBlind2.numericalIndex",
+    "SecondNumericalIndexBlind2.secondNumericalIndex",
+    "SecondNumericalIndexBlind2.HasTwoOrthonormal",
+    "SecondNumericalIndexBlind2.ExistsTwoDimWithNumericalIndex",
+    "SecondNumericalIndexBlind2.ExistsInfDimSecondNumericalIndexZero",
+    "SecondNumericalIndexBlind2.ExistsBanachWithDualNumericalIndices"
+  ],
+  "ambiguities": [
+    {
+      "topic": "Sup/inf and empty-set conventions for v(T), quotient norm, n(X), n'(X)",
+      "text_says": "definitions.tex defines v(T) as sup and quotient norm, n(X), n'(X) as inf over real subsets, noting 'For X \u2260 {0}' without prescribing empty-set values.",
+      "choice": "Used Mathlib's sSup and sInf on \u211d (where sSup \u2205 = 0 and sInf \u2205 = 0) with no [Nontrivial X] typeclass requirement on n or n' (so n(Dual X) and n'(Dual X) elaborate cleanly). Because sInf \u2205 = 0 makes n({0}) = n'({0}) = 0 on the trivial zero space, added explicit Nontrivial X to the t \u2208 [0, c] existential and the t = 0 infinite-dimensionality clause of cor:range."
+    },
+    {
+      "topic": "Real normed space vs. real Banach space",
+      "text_says": "definitions.tex introduces definitions 'For a Banach space X', while the brief asks for definitions for a real normed space X and theorems for real Banach/Hilbert spaces.",
+      "choice": "All definitions take [NormedAddCommGroup X] [NormedSpace \u211d X]; theorems stating 'real Banach space' add [CompleteSpace X], and 'real Hilbert space' uses [NormedAddCommGroup H] [InnerProductSpace \u211d H] [CompleteSpace H]."
+    },
+    {
+      "topic": "Encoding of 'H contains two orthonormal vectors (its dimension may be infinite)', 'dimension at least two', and 'W \u2260 {0}' / 'positive dimension'",
+      "text_says": "Standing hypotheses say 'H is a real Hilbert space that contains two orthonormal vectors (its dimension may be infinite)' and 'W \u2260 {0}'; thm:sup-hilb/sum-hilb say 'of any positive dimension'; cor:fa01-sup/sum say 'of dimension at least two'.",
+      "choice": "Defined HasTwoOrthonormal H := \u2203 u v : H, \u2016u\u2016 = 1 \u2227 \u2016v\u2016 = 1 \u2227 inner \u211d u v = 0 for thm:sup-upper..thm:sum-hilb; encoded 'dimension at least two' in cor:fa01-sup/sum as cardinal rank 2 \u2264 Module.rank \u211d H (not finrank, which is 0 on infinite-dimensional spaces); and encoded both 'W \u2260 {0}' and 'positive dimension' as [Nontrivial W]."
+    },
+    {
+      "topic": "Representations of Z(X), Dual X, \u2295\u221e, \u2295\u2081, \u2113\u2082\u00b2, \u211d, and (\u2102 \u2295 \u2102)_\u211d",
+      "text_says": "definitions.tex defines Z(X) as {T \u2208 L(X) : v(T) = 0}, X* as the dual, Y \u2295\u221e W and Y \u2295\u2081 W as Y \u00d7 W with max and sum norms; statements.tex uses \u2113\u2082\u00b2, \u211d, and (\u2102 \u2295\u221e \u2102)_\u211d, (\u2102 \u2295\u2081 \u2102)_\u211d.",
+      "choice": "Encoded Z(X) as Set (X \u2192L[\u211d] X) (matching the set definition directly without tactic proofs inside a def), Dual X as abbrev X \u2192L[\u211d] \u211d, LInfSum Y W as WithLp \u22a4 (Y \u00d7 W), L1Sum Y W as WithLp 1 (Y \u00d7 W), Ell2Two as EuclideanSpace \u211d (Fin 2), \u211d as Real, and (\u2102 \u2295\u221e \u2102)_\u211d / (\u2102 \u2295\u2081 \u2102)_\u211d as LInfSum \u2102 \u2102 and L1Sum \u2102 \u2102 under real-scalar NormedSpace \u211d."
+    },
+    {
+      "topic": "Encoding of finite and infinite dimensions",
+      "text_says": "statements.tex and corollary-proofs.tex speak of two-, three-, four-dimensional, and infinite-dimensional spaces.",
+      "choice": "Encoded k-dimensional (k = 2, 3, 4) as FiniteDimensional \u211d X \u2227 Module.finrank \u211d X = k (making finite-dimensionality explicit alongside finrank), and infinite-dimensional as \u00ac FiniteDimensional \u211d X."
+    },
+    {
+      "topic": "Universe levels for existential vs. universal Banach-space quantifiers",
+      "text_says": "cor:range and cor:dual assert existence of Banach spaces and cor:range asserts every t = 0 space is infinite-dimensional.",
+      "choice": "Placed existential Banach spaces in cor:range, cor:dual, and the three cited-existence Props in Type (Type 0), while keeping all definitions, Theorems thm:sup-upper..cor:fa01-sum, and the universal t = 0 infinite-dimensionality clause of cor:range universe-polymorphic (Type* / Type u)."
+    },
+    {
+      "topic": "Judgment call on \\cite[Proposition~3.1]{klmm2016} in cor:range",
+      "text_says": "corollary-proofs.tex states 'Every finite-dimensional X has n'(X) > 0 \\cite[Proposition~3.1]{klmm2016}, because v is a norm on the finite-dimensional space L(X)/Z(X).'",
+      "choice": "Did not make Proposition 3.1 a hypothesis of cor:range; kept the infinite-dimensionality statement purely in the conclusion because it is a universal finite-dimensional norm-equivalence fact provable in Mathlib rather than an external existence construction."
+    },
+    {
+      "topic": "Granularity of cited existence hypothesis for cor:dual",
+      "text_says": "corollary-proofs.tex directly invokes \\cite[Example~2.6]{klmm2016} ('there is a Banach space W with n(W) = s and n(W*) = t') and then notes one construction from \\cite[Proposition~4.2]{martin2008} and \\cite[Proposition~1]{martinpaya2000}.",
+      "choice": "Captured \\cite[Example~2.6]{klmm2016} directly as a single hypothesis ExistsBanachWithDualNumericalIndices rather than decomposing it into separate hypotheses for martin2008 and martinpaya2000."
+    },
+    {
+      "topic": "Parameter domains of cited existence hypotheses",
+      "text_says": "The cited results from dmpw1970/klmm2016 hold on [0, 1], while corollary-proofs.tex invokes them only for 0 < t \u2264 c (cor:range) and 0 < t \u2264 s \u2264 c (cor:dual).",
+      "choice": "Scoped ExistsTwoDimWithNumericalIndex to 0 < t \u2264 c and ExistsBanachWithDualNumericalIndices to 0 < t \u2264 s \u2264 c ('as the proof uses it'), yielding weaker hypotheses and stronger corollary statements."
+    },
+    {
+      "topic": "Primary definition of c and statement of lem:c-closed",
+      "text_says": "statements.tex writes c = 9\u221a21/49 = \u221a(243/343); brief states c = \u221a(243/343) and asks for the closed form \u221a(243/343) = 9\u221a21/49.",
+      "choice": "Defined c := Real.sqrt (243 / 343) and stated c_eq_closed_form as c = 9 * Real.sqrt 21 / 49 (definitionally equal to Real.sqrt (243 / 343) = 9 * Real.sqrt 21 / 49)."
+    },
+    {
+      "topic": "Chained equalities in cor:plane-pair and cor:plane-line",
+      "text_says": "statements.tex writes n'(A) = n'(B) = c.",
+      "choice": "Encoded as the logically equivalent conjunction secondNumericalIndex A = c \u2227 secondNumericalIndex B = c."
+    }
+  ],
+  "elaboration": {
+    "exit_code": null,
+    "log_path": "logs/coord-check1.log",
+    "note": "pre-import-fix build by the coordinator: exit 0, 13 sorry warnings, 1 deprecation warning; final build pending (coordinator)"
+  },
+  "coordinator_record": {
+    "model_id": "gemini-4-neon-xhigh",
+    "session_id": "250ce4f5-c9ae-4924-97a7-29f7ca17848e",
+    "locked_first_run": true,
+    "first_run": "locked seat (-L -a inputs) wrote the draft; its sandbox could not reach the solver slot or Mathlib packages, so it stopped before building",
+    "follow_up_messages_to_seat": 1,
+    "follow_up": "resumed (unlocked; resume cannot be locked) with the coordinator build log; one edit asked and made: import Mathlib.Data.Real.Sqrt (deprecated) -> Mathlib.Analysis.Real.Sqrt",
+    "coordinator_edits": 0,
+    "brief_sha256": "42e0071cab14a913f5a54efbd2651c5ef26a55bbb8204d470e277fe8896b2037",
+    "followup_sha256": "8fcc7ef35f93c6fed0c92e053b778666b41c4013c078edf7c68356ef0cf2d43c",
+    "final_build": {
+      "command": "lake env lean SpecBlind.lean (scratch project, solver slot)",
+      "exit_code": 0,
+      "sorry_warnings": 13,
+      "other_warnings": 0,
+      "errors": 0,
+      "log_sha256": "5d39436b4e15be094317fee25145c5af4b31efd4440d44007c1349baf1a55a03"
+    },
+    "specblind_lean_sha256": "a65a423af14715f87d5c1dd37bcbb7d7d67bb1d6cc70ced2c849f5b9b0059a58",
+    "replaces": "the 2026-11-30 SpecBlind.lean (namespace SecondNumericalIndexBlind, 7 theorems) kept in git history"
+  },
+  "addendum_2026_12_01_e2": {
+    "model": "Gemini 4 Neon (XHigh)",
+    "family": "google",
+    "role": "lean-spec-blind",
+    "inputs_sha256": {
+      "corollary-proofs.tex": "6cd5ef1ca5c379ea49c92ef0d32304731d6903ad002bfc5f29f1102f1fb0f852",
+      "definitions.tex": "bd084cd4bca25327bcdfa3458f6f9b9a87b6a36f1eef51568a9936019c2f33c9",
+      "statements.tex": "3be96c0d0d161d2d8b4c82e1e7d5b28a14e095122ebe08a4e6df3a2ac1ef3415",
+      "SpecBlind-current.lean": "a65a423af14715f87d5c1dd37bcbb7d7d67bb1d6cc70ced2c849f5b9b0059a58"
+    },
+    "specblind_lean_sha256": "3b9afa4ad1bda1dfd8711a5a3af114e595a52bc29b37b501829359c4f8eb9f18",
+    "theorem": "SecondNumericalIndexBlind2.exists_infiniteDimensional_banach_secondNumericalIndex_eq_zero",
+    "source_sentence": "For $t = 0$, \\cite[Example~3.2]{klmm2016} gives an infinite-dimensional $X$ with $\\np(X) = 0$, built from the space of \\cite[Example~3(b)]{martinpaya2000}; then $n(X)\\le\\np(X) = 0$.",
+    "ambiguities": [
+      "Infinite-dimensionality: formalized as `\u00ac FiniteDimensional \u211d X` (i.e. `\u00ac Module.Finite \u211d X`, equivalent over `\u211d` to `Cardinal.aleph0 \u2264 Module.rank \u211d X`, meaning no finite linear spanning set or Hamel basis), rather than `Module.finrank \u211d X = 0` (which is also true of `{0}`) or fixing a specific infinite cardinal (and without requiring separability, which the sentence does not claim).",
+      "Completeness and scalars: required `NormedAddCommGroup X`, `NormedSpace \u211d X`, and `CompleteSpace X` (real Banach space), following `definitions.tex` ('All spaces are real. For a Banach space X...') and Corollary `cor:range` ('there is a real Banach space X'), which uses this space directly for `t = 0`.",
+      "Universe level: quantified `X : Type` (`Type 0`) rather than a universe-polymorphic `Type u`, matching concrete Banach space constructions and all existential space statements in `SpecBlind-current.lean` (while equivalent to every `Type u` via `ULift`).",
+      "Nonzero / nontriviality: `X` must be nonzero so `secondNumericalIndex X = 0` is not vacuously witnessed by `{0}` via `sInf \u2205 = 0`; since every subsingleton real vector space is `FiniteDimensional \u211d`, `\u00ac FiniteDimensional \u211d X` strictly implies `Nontrivial X`, so a separate `Nontrivial X` conjunct is redundant and omitted.",
+      "Omission of `numericalIndex X = 0`: the clause '; then $n(X)\\le\\np(X) = 0$' is the proof's follow-up deduction from the general inequality `n(X) \u2264 n'(X)` rather than part of what Example 3.2 gives (and follows automatically from `secondNumericalIndex X = 0` on any nontrivial space), so only `secondNumericalIndex X = 0` is stated.",
+      "Omission of construction provenance: 'built from the space of \\cite[Example~3(b)]{martinpaya2000}' is treated as prose provenance rather than a formal constraint, as the input files do not define that space or construction; the theorem asserts pure existence.",
+      "Direct statement: stated the mathematical content directly using `NormedAddCommGroup`, `NormedSpace \u211d`, `CompleteSpace`, `FiniteDimensional \u211d`, and `secondNumericalIndex` without referencing the cited-hypothesis `def` `ExistsInfDimSecondNumericalIndexZero`."
+    ],
+    "elaboration": {
+      "exit_code": null,
+      "sorry_warnings": null,
+      "other_warnings": null,
+      "errors": null,
+      "note": "Sandbox refused ourotrix slot run before lake build could run: PermissionError: [Errno 1] Operation not permitted: the solver slot's scheduler lock"
+    },
+    "coordinator_record": {
+      "session_id": "e79045df-0e9c-493d-8d8a-725a2a8f1c03",
+      "model_id": "gemini-4-neon-xhigh",
+      "locked": true,
+      "readable_folders": [
+        "blind-e2/inputs (four files, checked by INPUT.sha256)",
+        "the shared Mathlib packages"
+      ],
+      "first_attempt": "locked seat without the inputs folder readable; it stopped at input verification and wrote nothing (kept in the run root as attempt1-no-read-access)",
+      "brief_sha256": "36808b3d2b41a2d98078481eb69eca333ac90a9011303fd8fb050ac42a1bc9e1",
+      "edits_by_coordinator": 0,
+      "build": "the seat sandbox refused the solver slot; the coordinator builds the file on the GCP build server"
+    }
+  },
+  "current_specblind_lean_sha256": "3b9afa4ad1bda1dfd8711a5a3af114e595a52bc29b37b501829359c4f8eb9f18",
+  "supporting_lemmas_addendum": {
+    "model": "gemini-4-neon-xhigh",
+    "family": "google",
+    "role": "lean-spec-blind",
+    "session_id": "cd29c9ea-80f1-4ca2-96cf-87588ade7f79",
+    "mode": "locked (-L), strictly blind to Spec.lean and library proofs",
+    "inputs": [
+      "sources/theorem-v3.md",
+      "SpecBlind.lean (existing 229-line prefix)"
+    ],
+    "theorems_added": [
+      "SecondNumericalIndexBlind2.lInfSum_rows",
+      "SecondNumericalIndexBlind2.l1Sum_cols",
+      "SecondNumericalIndexBlind2.zeroNumericalRadiusSet_sum",
+      "SecondNumericalIndexBlind2.numericalIndex_sum_and_dual_eq_zero",
+      "SecondNumericalIndexBlind2.scalarG_identity_and_bound",
+      "SecondNumericalIndexBlind2.planar_inequality",
+      "SecondNumericalIndexBlind2.hilbert_row_inequality",
+      "SecondNumericalIndexBlind2.folding_inequality",
+      "SecondNumericalIndexBlind2.witness_operators"
+    ],
+    "mechanical_elaboration_fix": "Replaced anonymous constructor `\u27e8...\u27e9` with explicit `WithLp.toLp \u22a4`, `WithLp.toLp 1`, `WithLp.toLp 2` in helper defs `toLInf`, `toL1`, `mulVecEll2` (3 lines) because `WithLp.toLp` takes the exponent `p` explicitly in Mathlib v4.35.0; zero mathematical statement or quantifier was altered.",
+    "specblind_lean_sha256": "7ca81ad07a1ffbc97a731ebb438ebfc8d9a74c5ddaf292b91e2f707611fbb02f"
+  }
+}

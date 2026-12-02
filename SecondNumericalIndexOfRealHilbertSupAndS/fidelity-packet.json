@@ -1,0 +1,720 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.ExistsSecondNumericalIndexZero",
+      "type": "Prop",
+      "value": "∃ (X : Type) (x : NormedAddCommGroup X) (x_1 : NormedSpace ℝ X),\n  CompleteSpace X ∧ Nontrivial X ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex X = 0"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.IsNormingPair",
+      "type": "{X : Type u_1} → [inst : NormedAddCommGroup X] → [inst_1 : NormedSpace ℝ X] → X → (X →L[ℝ] ℝ) → Prop",
+      "value": "fun {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (x : X) (f : X →L[ℝ] ℝ) => ‖x‖ = 1 ∧ ‖f‖ = 1 ∧ f x = 1",
+      "value_typed": "fun {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (x : X) (f : X →L[ℝ] ℝ) =>\n  ‖x‖ = 1 ∧ ‖f‖ = 1 ∧ (f : X → ℝ) x = 1"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.IsOneDiag",
+      "type": "{Y : Type u_3} →\n  [inst : NormedAddCommGroup Y] →\n    [inst_1 : NormedSpace ℝ Y] →\n      {W : Type u_4} →\n        [inst_2 : NormedAddCommGroup W] →\n          [inst_3 : NormedSpace ℝ W] → (WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) → (Y →L[ℝ] Y) → (W →L[ℝ] W) → Prop",
+      "value": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (K : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) (S : Y →L[ℝ] Y) (R : W →L[ℝ] W) =>\n  ∀ (y : Y) (w : W), K (WithLp.toLp 1 (y, w)) = WithLp.toLp 1 (S y, R w)",
+      "value_typed": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (K : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) (S : Y →L[ℝ] Y) (R : W →L[ℝ] W) =>\n  ∀ (y : Y) (w : W),\n    (K : WithLp 1 (Y × W) → WithLp 1 (Y × W)) (WithLp.toLp 1 (y, w)) = WithLp.toLp 1 ((S : Y → Y) y, (R : W → W) w)"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.IsSupDiag",
+      "type": "{Y : Type u_3} →\n  [inst : NormedAddCommGroup Y] →\n    [inst_1 : NormedSpace ℝ Y] →\n      {W : Type u_4} →\n        [inst_2 : NormedAddCommGroup W] →\n          [inst_3 : NormedSpace ℝ W] → (Y × W →L[ℝ] Y × W) → (Y →L[ℝ] Y) → (W →L[ℝ] W) → Prop",
+      "value": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (K : Y × W →L[ℝ] Y × W) (S : Y →L[ℝ] Y) (R : W →L[ℝ] W) =>\n  ∀ (y : Y) (w : W), K (y, w) = (S y, R w)",
+      "value_typed": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (K : Y × W →L[ℝ] Y × W) (S : Y →L[ℝ] Y) (R : W →L[ℝ] W) =>\n  ∀ (y : Y) (w : W), (K : Y × W → Y × W) (y, w) = ((S : Y → Y) y, (R : W → W) w)"
+    },
+    {
+      "equations": [
+        {
+          "name": "SecondNumericalIndexOfRealHilbertSupAndS.NumericalIndexDualPairs.eq_1",
+          "statement": "SecondNumericalIndexOfRealHilbertSupAndS.NumericalIndexDualPairs = ∀ (s t : ℝ), 0 < t → t ≤ s → s ≤ √(243 / 343) → ∃ (W : Type) (x : NormedAddCommGroup W) (x_1 : NormedSpace ℝ W), CompleteSpace W ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex W = s ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex (StrongDual ℝ W) = t"
+        }
+      ],
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.NumericalIndexDualPairs",
+      "type": "Prop",
+      "value": "∀ (s t : ℝ),\n  0 < t →\n    t ≤ s →\n      s ≤ √(243 / 343) →\n        ∃ (W : Type) (x : NormedAddCommGroup W) (x_1 : NormedSpace ℝ W),\n          CompleteSpace W ∧\n            SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex W = s ∧\n              SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex (StrongDual ℝ W) = t"
+    },
+    {
+      "equations": [
+        {
+          "name": "SecondNumericalIndexOfRealHilbertSupAndS.TwoDimNumericalIndexValues.eq_1",
+          "statement": "SecondNumericalIndexOfRealHilbertSupAndS.TwoDimNumericalIndexValues = ∀ (t : ℝ), 0 < t → t ≤ √(243 / 343) → ∃ (W : Type) (x : NormedAddCommGroup W) (x_1 : NormedSpace ℝ W), Module.finrank ℝ W = 2 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex W = t"
+        }
+      ],
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.TwoDimNumericalIndexValues",
+      "type": "Prop",
+      "value": "∀ (t : ℝ),\n  0 < t →\n    t ≤ √(243 / 343) →\n      ∃ (W : Type) (x : NormedAddCommGroup W) (x_1 : NormedSpace ℝ W),\n        Module.finrank ℝ W = 2 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex W = t"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.colNorm",
+      "type": "{E : Type u_3} →\n  {F : Type u_4} →\n    {G : Type u_5} → [NormedAddCommGroup E] → [NormedAddCommGroup F] → [NormedAddCommGroup G] → (E → F) → (E → G) → ℝ",
+      "value": "fun {E : Type u_3} {F : Type u_4} {G : Type u_5} [NormedAddCommGroup E] [NormedAddCommGroup F] [NormedAddCommGroup G]\n    (P : E → F) (Q : E → G) =>\n  sSup {a : ℝ | ∃ (x : E), ‖x‖ = 1 ∧ a = ‖P x‖ + ‖Q x‖}"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.colRadius",
+      "type": "{E : Type u_3} →\n  {F : Type u_4} → [inst : NormedAddCommGroup E] → [NormedSpace ℝ E] → [NormedAddCommGroup F] → (E → E) → (E → F) → ℝ",
+      "value": "fun {E : Type u_3} {F : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] (D : E → E)\n    (C : E → F) =>\n  sSup\n    {a : ℝ |\n      ∃ (x : E) (f : E →L[ℝ] ℝ), SecondNumericalIndexOfRealHilbertSupAndS.IsNormingPair x f ∧ a = |f (D x)| + ‖C x‖}",
+      "value_typed": "fun {E : Type u_3} {F : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] (D : E → E)\n    (C : E → F) =>\n  sSup\n    {a : ℝ |\n      ∃ (x : E) (f : E →L[ℝ] ℝ),\n        SecondNumericalIndexOfRealHilbertSupAndS.IsNormingPair x f ∧ a = |(f : E → ℝ) (D x)| + ‖C x‖}"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.dualSetSup",
+      "type": "{E : Type u_3} → [inst : NormedAddCommGroup E] → [inst_1 : NormedSpace ℝ E] → Set (E →L[ℝ] ℝ) → E → ℝ",
+      "value": "fun {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] (Φ : Set (E →L[ℝ] ℝ)) (u : E) =>\n  sSup {a : ℝ | ∃ φ ∈ Φ, a = φ u}",
+      "value_typed": "fun {E : Type u_3} [NormedAddCommGroup E] [NormedSpace ℝ E] (Φ : Set (E →L[ℝ] ℝ)) (u : E) =>\n  sSup {a : ℝ | ∃ φ ∈ Φ, a = (φ : E → ℝ) u}"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex",
+      "type": "(X : Type u_3) → [inst : NormedAddCommGroup X] → [NormedSpace ℝ X] → ℝ",
+      "value": "fun (X : Type u_3) [NormedAddCommGroup X] [NormedSpace ℝ X] =>\n  sInf {a : ℝ | ∃ (T : X →L[ℝ] X), ‖T‖ = 1 ∧ a = SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius T}"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius",
+      "type": "{X : Type u_1} → [inst : NormedAddCommGroup X] → [inst_1 : NormedSpace ℝ X] → (X →L[ℝ] X) → ℝ",
+      "value": "fun {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (T : X →L[ℝ] X) =>\n  sSup {a : ℝ | ∃ (x : X) (f : X →L[ℝ] ℝ), SecondNumericalIndexOfRealHilbertSupAndS.IsNormingPair x f ∧ a = |f (T x)|}",
+      "value_typed": "fun {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (T : X →L[ℝ] X) =>\n  sSup\n    {a : ℝ |\n      ∃ (x : X) (f : X →L[ℝ] ℝ),\n        SecondNumericalIndexOfRealHilbertSupAndS.IsNormingPair x f ∧ a = |(f : X → ℝ) ((T : X → X) x)|}"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.oneBlock11",
+      "type": "{Y : Type u_3} →\n  [inst : NormedAddCommGroup Y] →\n    [inst_1 : NormedSpace ℝ Y] →\n      {W : Type u_4} →\n        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℝ W] → (WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) → Y → Y",
+      "value": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) (y : Y) =>\n  (T (WithLp.toLp 1 (y, 0))).ofLp.1",
+      "value_typed": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) (y : Y) =>\n  ((T : WithLp 1 (Y × W) → WithLp 1 (Y × W)) (WithLp.toLp 1 (y, 0))).ofLp.1"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.oneBlock12",
+      "type": "{Y : Type u_3} →\n  [inst : NormedAddCommGroup Y] →\n    [inst_1 : NormedSpace ℝ Y] →\n      {W : Type u_4} →\n        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℝ W] → (WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) → W → Y",
+      "value": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) (w : W) =>\n  (T (WithLp.toLp 1 (0, w))).ofLp.1",
+      "value_typed": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) (w : W) =>\n  ((T : WithLp 1 (Y × W) → WithLp 1 (Y × W)) (WithLp.toLp 1 (0, w))).ofLp.1"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.oneBlock21",
+      "type": "{Y : Type u_3} →\n  [inst : NormedAddCommGroup Y] →\n    [inst_1 : NormedSpace ℝ Y] →\n      {W : Type u_4} →\n        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℝ W] → (WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) → Y → W",
+      "value": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) (y : Y) =>\n  (T (WithLp.toLp 1 (y, 0))).ofLp.2",
+      "value_typed": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) (y : Y) =>\n  ((T : WithLp 1 (Y × W) → WithLp 1 (Y × W)) (WithLp.toLp 1 (y, 0))).ofLp.2"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.oneBlock22",
+      "type": "{Y : Type u_3} →\n  [inst : NormedAddCommGroup Y] →\n    [inst_1 : NormedSpace ℝ Y] →\n      {W : Type u_4} →\n        [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℝ W] → (WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) → W → W",
+      "value": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) (w : W) =>\n  (T (WithLp.toLp 1 (0, w))).ofLp.2",
+      "value_typed": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)) (w : W) =>\n  ((T : WithLp 1 (Y × W) → WithLp 1 (Y × W)) (WithLp.toLp 1 (0, w))).ofLp.2"
+    },
+    {
+      "equations": [
+        {
+          "name": "SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm.eq_1",
+          "statement": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (T : X →L[ℝ] X), SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm T = sInf {a : ℝ | ∃ (K : X →L[ℝ] X), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius K = 0 ∧ a = ‖T - K‖}"
+        }
+      ],
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm",
+      "type": "{X : Type u_1} → [inst : NormedAddCommGroup X] → [inst_1 : NormedSpace ℝ X] → (X →L[ℝ] X) → ℝ",
+      "value": "fun {X : Type u_1} [NormedAddCommGroup X] [NormedSpace ℝ X] (T : X →L[ℝ] X) =>\n  sInf {a : ℝ | ∃ (K : X →L[ℝ] X), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius K = 0 ∧ a = ‖T - K‖}"
+    },
+    {
+      "equations": [
+        {
+          "name": "SecondNumericalIndexOfRealHilbertSupAndS.rowRadius.eq_1",
+          "statement": "∀ {E : Type u_3} {F : Type u_4} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] (D : E →L[ℝ] E) (C : F →L[ℝ] E), SecondNumericalIndexOfRealHilbertSupAndS.rowRadius D C = sSup {a : ℝ | ∃ (x : E) (f : E →L[ℝ] ℝ), SecondNumericalIndexOfRealHilbertSupAndS.IsNormingPair x f ∧ a = |(f : E → ℝ) ((D : E → E) x)| + ‖f ∘SL C‖}"
+        }
+      ],
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.rowRadius",
+      "type": "{E : Type u_3} →\n  {F : Type u_4} →\n    [inst : NormedAddCommGroup E] →\n      [inst_1 : NormedSpace ℝ E] →\n        [inst_2 : NormedAddCommGroup F] → [inst_3 : NormedSpace ℝ F] → (E →L[ℝ] E) → (F →L[ℝ] E) → ℝ",
+      "value": "fun {E : Type u_3} {F : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (D : E →L[ℝ] E) (C : F →L[ℝ] E) =>\n  sSup\n    {a : ℝ |\n      ∃ (x : E) (f : E →L[ℝ] ℝ), SecondNumericalIndexOfRealHilbertSupAndS.IsNormingPair x f ∧ a = |f (D x)| + ‖f ∘SL C‖}",
+      "value_typed": "fun {E : Type u_3} {F : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]\n    (D : E →L[ℝ] E) (C : F →L[ℝ] E) =>\n  sSup\n    {a : ℝ |\n      ∃ (x : E) (f : E →L[ℝ] ℝ),\n        SecondNumericalIndexOfRealHilbertSupAndS.IsNormingPair x f ∧ a = |(f : E → ℝ) ((D : E → E) x)| + ‖f ∘SL C‖}"
+    },
+    {
+      "equations": [
+        {
+          "name": "SecondNumericalIndexOfRealHilbertSupAndS.scalarG.eq_1",
+          "statement": "∀ (r : ℝ), SecondNumericalIndexOfRealHilbertSupAndS.scalarG r = (5 - r) * (r ^ 2 - 2 * r - 1) ^ 2 / (4 * (3 * r + 1))"
+        }
+      ],
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.scalarG",
+      "type": "ℝ → ℝ",
+      "value": "fun (r : ℝ) => (5 - r) * (r ^ 2 - 2 * r - 1) ^ 2 / (4 * (3 * r + 1))"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex",
+      "type": "(X : Type u_2) → [inst : NormedAddCommGroup X] → [NormedSpace ℝ X] → ℝ",
+      "value": "fun (X : Type u_2) [NormedAddCommGroup X] [NormedSpace ℝ X] =>\n  sInf\n    {a : ℝ |\n      ∃ (T : X →L[ℝ] X),\n        SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm T = 1 ∧\n          a = SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius T}"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.supBlock11",
+      "type": "{Y : Type u_3} →\n  [inst : NormedAddCommGroup Y] →\n    [inst_1 : NormedSpace ℝ Y] →\n      {W : Type u_4} → [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℝ W] → (Y × W →L[ℝ] Y × W) → Y →L[ℝ] Y",
+      "value": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : Y × W →L[ℝ] Y × W) =>\n  ContinuousLinearMap.fst ℝ Y W ∘SL T ∘SL ContinuousLinearMap.inl ℝ Y W"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.supBlock12",
+      "type": "{Y : Type u_3} →\n  [inst : NormedAddCommGroup Y] →\n    [inst_1 : NormedSpace ℝ Y] →\n      {W : Type u_4} → [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℝ W] → (Y × W →L[ℝ] Y × W) → W →L[ℝ] Y",
+      "value": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : Y × W →L[ℝ] Y × W) =>\n  ContinuousLinearMap.fst ℝ Y W ∘SL T ∘SL ContinuousLinearMap.inr ℝ Y W"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.supBlock21",
+      "type": "{Y : Type u_3} →\n  [inst : NormedAddCommGroup Y] →\n    [inst_1 : NormedSpace ℝ Y] →\n      {W : Type u_4} → [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℝ W] → (Y × W →L[ℝ] Y × W) → Y →L[ℝ] W",
+      "value": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : Y × W →L[ℝ] Y × W) =>\n  ContinuousLinearMap.snd ℝ Y W ∘SL T ∘SL ContinuousLinearMap.inl ℝ Y W"
+    },
+    {
+      "kind": "def",
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.supBlock22",
+      "type": "{Y : Type u_3} →\n  [inst : NormedAddCommGroup Y] →\n    [inst_1 : NormedSpace ℝ Y] →\n      {W : Type u_4} → [inst_2 : NormedAddCommGroup W] → [inst_3 : NormedSpace ℝ W] → (Y × W →L[ℝ] Y × W) → W →L[ℝ] W",
+      "value": "fun {Y : Type u_3} [NormedAddCommGroup Y] [NormedSpace ℝ Y] {W : Type u_4} [NormedAddCommGroup W] [NormedSpace ℝ W]\n    (T : Y × W →L[ℝ] Y × W) =>\n  ContinuousLinearMap.snd ℝ Y W ∘SL T ∘SL ContinuousLinearMap.inr ℝ Y W"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.NumericalIndexDualPairs",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.NumericalIndexDualPairs",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.TwoDimNumericalIndexValues",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.TwoDimNumericalIndexValues",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.colNorm",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.colRadius",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.dualSetSup",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.hilbert_row_inequality",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.hilbert_row_inequality",
+      "details": [
+        "Real.sqrt",
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.index_constant_closed_form",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.index_constant_closed_form",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.oneSum_cols",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.planar_inequality",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.planar_inequality",
+      "details": [
+        "Real.sqrt",
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.rowRadius",
+      "details": [
+        "SupSet.sSup"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.scalarG",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.scalar_inequality",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real",
+        "Inv.inv",
+        "Inv.inv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.scalar_inequality",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_complex_pair",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_complex_pair",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_line",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_line",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_pair",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_pair",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_unconditional",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_unconditional",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_pair",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_pair",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_pair",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_pair",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.supSum_rows",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.witness_supSum_oneSum",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "SecondNumericalIndexOfRealHilbertSupAndS.witness_supSum_oneSum",
+      "details": [
+        "Real.sqrt"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "SecondNumericalIndexOfRealHilbertSupAndS.Spec",
+  "theorems": [
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.exists_infiniteDimensional_secondNumericalIndex_eq_zero",
+      "statement": "∃ (X : Type) (x : NormedAddCommGroup X) (x_1 : NormedSpace ℝ X), CompleteSpace X ∧ ¬FiniteDimensional ℝ X ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex X = 0",
+      "statement_sha256": "4f9c6749ae77474c9de5cf38fa90a487296b2257cfa1befd6f2c8be48efafefe"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.folding_supSum_oneSum",
+      "statement": "∀ (Y : Type u_3) [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] (W : Type u_4) [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W] [CompleteSpace Y] [CompleteSpace W], 0 < SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex W → (∀ (T : Y × W →L[ℝ] Y × W), SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex W * ‖(SecondNumericalIndexOfRealHilbertSupAndS.supBlock21 T).coprod (SecondNumericalIndexOfRealHilbertSupAndS.supBlock22 T)‖ ≤ SecondNumericalIndexOfRealHilbertSupAndS.rowRadius (SecondNumericalIndexOfRealHilbertSupAndS.supBlock22 T) (SecondNumericalIndexOfRealHilbertSupAndS.supBlock21 T)) ∧ ∀ (T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)), SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex W * SecondNumericalIndexOfRealHilbertSupAndS.colNorm (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock12 T) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock22 T) ≤ SecondNumericalIndexOfRealHilbertSupAndS.colRadius (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock22 T) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock12 T)",
+      "statement_sha256": "24a8a1bea9858eda3aa31c1320b18e473fa1eef37875eab51365f7c71c2283ff"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.hilbert_row_inequality",
+      "statement": "∀ (H : Type u_2) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H], 2 ≤ Module.rank ℝ H → ∀ (A S : H →L[ℝ] H), S = 2⁻¹ • (A + ContinuousLinearMap.adjoint A) → ∀ (Φ : Set (H →L[ℝ] ℝ)), Φ.Nonempty → (∀ φ ∈ Φ, -φ ∈ Φ) → Bornology.IsBounded Φ → sSup {a : ℝ | ∃ (u : H), ‖u‖ = 1 ∧ a = ‖S u‖ + SecondNumericalIndexOfRealHilbertSupAndS.dualSetSup Φ u} ≤ (√(243 / 343))⁻¹ * sSup {a : ℝ | ∃ (u : H), ‖u‖ = 1 ∧ a = |inner ℝ (A u) u| + SecondNumericalIndexOfRealHilbertSupAndS.dualSetSup Φ u}",
+      "statement_sha256": "2aec9794cc40a5968293696da4993a931e81534b0f67c89692d847a81f09b59f",
+      "statement_typed": "∀ (H : Type u_2) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H], 2 ≤ Module.rank ℝ H → ∀ (A S : H →L[ℝ] H), S = 2⁻¹ • (A + (ContinuousLinearMap.adjoint : (H →L[ℝ] H) → H →L[ℝ] H) A) → ∀ (Φ : Set (H →L[ℝ] ℝ)), Φ.Nonempty → (∀ φ ∈ Φ, -φ ∈ Φ) → Bornology.IsBounded Φ → sSup {a : ℝ | ∃ (u : H), ‖u‖ = 1 ∧ a = ‖(S : H → H) u‖ + SecondNumericalIndexOfRealHilbertSupAndS.dualSetSup Φ u} ≤ (√(243 / 343))⁻¹ * sSup {a : ℝ | ∃ (u : H), ‖u‖ = 1 ∧ a = |inner ℝ ((A : H → H) u) u| + SecondNumericalIndexOfRealHilbertSupAndS.dualSetSup Φ u}"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.index_constant_closed_form",
+      "statement": "√(243 / 343) = 9 * √21 / 49",
+      "statement_sha256": "f1331afd476a40b1a08ad7cc662ad84ae48407bc8aa313b6dc468910731691c9"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.lieAlgebra_supSum_oneSum",
+      "statement": "∀ (Y : Type u_3) [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] (W : Type u_4) [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W] [CompleteSpace Y] [CompleteSpace W] [Nontrivial Y] [Nontrivial W], {K : Y × W →L[ℝ] Y × W | SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius K = 0} = {K : Y × W →L[ℝ] Y × W | ∃ (S : Y →L[ℝ] Y) (R : W →L[ℝ] W), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius S = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius R = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.IsSupDiag K S R} ∧ {K : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W) | SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius K = 0} = {K : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W) | ∃ (S : Y →L[ℝ] Y) (R : W →L[ℝ] W), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius S = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius R = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.IsOneDiag K S R}",
+      "statement_sha256": "7d6bb165c0268ef6cd9979eca95050e9ec63ebb4619a0eac1d3de4e778611486"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex_hilbert_sum_eq_zero",
+      "statement": "∀ (H : Type u_2) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] (W : Type u_4) [inst_3 : NormedAddCommGroup W] [inst_4 : NormedSpace ℝ W] [CompleteSpace W], (∃ (e₁ : H) (e₂ : H), ‖e₁‖ = 1 ∧ ‖e₂‖ = 1 ∧ inner ℝ e₁ e₂ = 0) → SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex (H × W) = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex (StrongDual ℝ (H × W)) = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex (WithLp 1 (H × W)) = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex (StrongDual ℝ (WithLp 1 (H × W))) = 0",
+      "statement_sha256": "a3544b9f0c402599ddf25839a660742b3b274f695f352e1c2f72ab1accc6a217"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.oneSum_cols",
+      "statement": "∀ (Y : Type u_3) [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] (W : Type u_4) [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W] [CompleteSpace Y] [CompleteSpace W] [Nontrivial Y] [Nontrivial W] (T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius T = max (SecondNumericalIndexOfRealHilbertSupAndS.colRadius (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock11 T) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock21 T)) (SecondNumericalIndexOfRealHilbertSupAndS.colRadius (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock22 T) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock12 T)) ∧ ‖T‖ = max (SecondNumericalIndexOfRealHilbertSupAndS.colNorm (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock11 T) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock21 T)) (SecondNumericalIndexOfRealHilbertSupAndS.colNorm (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock12 T) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock22 T)) ∧ ({K : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W) | SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius K = 0} = {K : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W) | ∃ (S : Y →L[ℝ] Y) (R : W →L[ℝ] W), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius S = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius R = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.IsOneDiag K S R} → SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm T = max (sInf {a : ℝ | ∃ (S : Y →L[ℝ] Y), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius S = 0 ∧ a = SecondNumericalIndexOfRealHilbertSupAndS.colNorm (fun (y : Y) => SecondNumericalIndexOfRealHilbertSupAndS.oneBlock11 T y - S y) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock21 T)}) (sInf {a : ℝ | ∃ (R : W →L[ℝ] W), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius R = 0 ∧ a = SecondNumericalIndexOfRealHilbertSupAndS.colNorm (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock12 T) fun (w : W) => SecondNumericalIndexOfRealHilbertSupAndS.oneBlock22 T w - R w}))",
+      "statement_sha256": "abe10ebc1f737ee4ad2669a8342b56e927c417f023ff83219f9f61059917fbce",
+      "statement_typed": "∀ (Y : Type u_3) [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] (W : Type u_4) [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W] [CompleteSpace Y] [CompleteSpace W] [Nontrivial Y] [Nontrivial W] (T : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W)), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius T = max (SecondNumericalIndexOfRealHilbertSupAndS.colRadius (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock11 T) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock21 T)) (SecondNumericalIndexOfRealHilbertSupAndS.colRadius (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock22 T) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock12 T)) ∧ ‖T‖ = max (SecondNumericalIndexOfRealHilbertSupAndS.colNorm (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock11 T) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock21 T)) (SecondNumericalIndexOfRealHilbertSupAndS.colNorm (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock12 T) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock22 T)) ∧ ({K : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W) | SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius K = 0} = {K : WithLp 1 (Y × W) →L[ℝ] WithLp 1 (Y × W) | ∃ (S : Y →L[ℝ] Y) (R : W →L[ℝ] W), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius S = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius R = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.IsOneDiag K S R} → SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm T = max (sInf {a : ℝ | ∃ (S : Y →L[ℝ] Y), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius S = 0 ∧ a = SecondNumericalIndexOfRealHilbertSupAndS.colNorm (fun (y : Y) => SecondNumericalIndexOfRealHilbertSupAndS.oneBlock11 T y - (S : Y → Y) y) (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock21 T)}) (sInf {a : ℝ | ∃ (R : W →L[ℝ] W), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius R = 0 ∧ a = SecondNumericalIndexOfRealHilbertSupAndS.colNorm (SecondNumericalIndexOfRealHilbertSupAndS.oneBlock12 T) fun (w : W) => SecondNumericalIndexOfRealHilbertSupAndS.oneBlock22 T w - (R : W → W) w}))"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.planar_inequality",
+      "statement": "∀ (S : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2)), (∀ (x y : EuclideanSpace ℝ (Fin 2)), inner ℝ (S x) y = inner ℝ x (S y)) → ∀ (b : EuclideanSpace ℝ (Fin 2)), sSup {a : ℝ | ∃ (u : EuclideanSpace ℝ (Fin 2)), ‖u‖ = 1 ∧ a = ‖S u‖ + |inner ℝ b u|} ≤ (√(243 / 343))⁻¹ * sSup {a : ℝ | ∃ (v : EuclideanSpace ℝ (Fin 2)), ‖v‖ = 1 ∧ a = |inner ℝ (S v) v + inner ℝ b v|}",
+      "statement_sha256": "c1241609814fd35edbf965a5652aac2bf36d76776191f9c6a9959da5034eb857",
+      "statement_typed": "∀ (S : EuclideanSpace ℝ (Fin 2) →ₗ[ℝ] EuclideanSpace ℝ (Fin 2)), (∀ (x y : EuclideanSpace ℝ (Fin 2)), inner ℝ ((S : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) x) y = inner ℝ x ((S : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) y)) → ∀ (b : EuclideanSpace ℝ (Fin 2)), sSup {a : ℝ | ∃ (u : EuclideanSpace ℝ (Fin 2)), ‖u‖ = 1 ∧ a = ‖(S : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) u‖ + |inner ℝ b u|} ≤ (√(243 / 343))⁻¹ * sSup {a : ℝ | ∃ (v : EuclideanSpace ℝ (Fin 2)), ‖v‖ = 1 ∧ a = |inner ℝ ((S : EuclideanSpace ℝ (Fin 2) → EuclideanSpace ℝ (Fin 2)) v) v + inner ℝ b v|}"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.scalar_inequality",
+      "statement": "∀ (r : ℝ), 0 ≤ r → r ≤ 1 → 343 / 243 - SecondNumericalIndexOfRealHilbertSupAndS.scalarG r = (3 * r - 1) ^ 2 * (27 * r ^ 3 - 225 * r ^ 2 + 441 * r + 157) / (972 * (3 * r + 1)) ∧ 0 < 27 * r ^ 3 - 225 * r ^ 2 + 441 * r + 157 ∧ SecondNumericalIndexOfRealHilbertSupAndS.scalarG r ≤ (√(243 / 343))⁻¹ ^ 2 ∧ (SecondNumericalIndexOfRealHilbertSupAndS.scalarG r = (√(243 / 343))⁻¹ ^ 2 → r = 1 / 3)",
+      "statement_sha256": "300aa895b8f8bb55009b43a3d67d96a344464e5321cb41b3d0a333b49da47715"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_complex_pair",
+      "statement": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (ℂ × ℂ) = √(243 / 343) ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (WithLp 1 (ℂ × ℂ)) = √(243 / 343)",
+      "statement_sha256": "a7c160ccb8160b4a306e824bb50a6069146a90355c620d159162847d27aa56c2"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual",
+      "statement": "SecondNumericalIndexOfRealHilbertSupAndS.NumericalIndexDualPairs → ∀ (s t : ℝ), 0 < t → t ≤ s → s ≤ √(243 / 343) → ∃ (X : Type) (x : NormedAddCommGroup X) (x_1 : NormedSpace ℝ X), CompleteSpace X ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex X = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex (StrongDual ℝ X) = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex X = s ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (StrongDual ℝ X) = t",
+      "statement_sha256": "4f8185de99a479a0e491b4f206349b33051d317a7436b7488e2521175d147dcc"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_line",
+      "statement": "let E := EuclideanSpace ℝ (Fin 2);\nSecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (E × ℝ) = √(243 / 343) ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (WithLp 1 (E × ℝ)) = √(243 / 343)",
+      "statement_sha256": "d3eec656360865952e64c66ec48d4d1dd32a8658915af9634e4d71b4ca097f64"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_pair",
+      "statement": "let E := EuclideanSpace ℝ (Fin 2);\nSecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (E × E) = √(243 / 343) ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (WithLp 1 (E × E)) = √(243 / 343)",
+      "statement_sha256": "991aae9fb674691a8b077045d2ff75a740886f77adafe023c3d0a4118b41ea01"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range",
+      "statement": "SecondNumericalIndexOfRealHilbertSupAndS.TwoDimNumericalIndexValues → SecondNumericalIndexOfRealHilbertSupAndS.ExistsSecondNumericalIndexZero → (∀ (t : ℝ), 0 ≤ t → t ≤ √(243 / 343) → ∃ (X : Type) (x : NormedAddCommGroup X) (x_1 : NormedSpace ℝ X), CompleteSpace X ∧ Nontrivial X ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex X = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex X = t) ∧ (∀ (t : ℝ), 0 < t → t ≤ √(243 / 343) → ∃ (X : Type) (x : NormedAddCommGroup X) (x_1 : NormedSpace ℝ X), Module.finrank ℝ X = 4 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex X = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex X = t) ∧ (∃ (X : Type) (x : NormedAddCommGroup X) (x_1 : NormedSpace ℝ X), Module.finrank ℝ X = 3 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex X = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex X = √(243 / 343)) ∧ ∀ (X : Type u) [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [Nontrivial X], FiniteDimensional ℝ X → 0 < SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex X",
+      "statement_sha256": "222afdf81c55e34afbae323155777fcce0bb434e8972be32f0074ccc3dcc768c"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_unconditional",
+      "statement": "(∀ (t : ℝ), 0 ≤ t → t ≤ √(243 / 343) → ∃ (X : Type) (x : NormedAddCommGroup X) (x_1 : NormedSpace ℝ X), CompleteSpace X ∧ Nontrivial X ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex X = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex X = t) ∧ (∀ (t : ℝ), 0 < t → t ≤ √(243 / 343) → ∃ (X : Type) (x : NormedAddCommGroup X) (x_1 : NormedSpace ℝ X), Module.finrank ℝ X = 4 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex X = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex X = t) ∧ (∃ (X : Type) (x : NormedAddCommGroup X) (x_1 : NormedSpace ℝ X), Module.finrank ℝ X = 3 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex X = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex X = √(243 / 343)) ∧ ∀ (X : Type u) [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [Nontrivial X], FiniteDimensional ℝ X → 0 < SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex X",
+      "statement_sha256": "c7cf9c57f1c67f70dd4b86ee149da503ddaa4b6c5890c5bd51ba5004c28a4190"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert",
+      "statement": "∀ (H : Type u_3) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] (W : Type u_4) [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W] [CompleteSpace W] [Nontrivial W], 2 ≤ Module.rank ℝ H → SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (WithLp 1 (H × W)) = √(243 / 343)",
+      "statement_sha256": "2f1ae382f400a6e13114fc9b93bb84b2e99e958e070c2ee69ca69d09dab84b0c"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le",
+      "statement": "∀ (H : Type u_3) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] (W : Type u_4) [inst_3 : NormedAddCommGroup W] [inst_4 : NormedSpace ℝ W] [CompleteSpace W] [Nontrivial W], 2 ≤ Module.rank ℝ H → SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (WithLp 1 (H × W)) ≤ √(243 / 343)",
+      "statement_sha256": "657aa9159c42a172a362eb6de880a4c5a7c1ca70fade6defdd611ce63a0ccf6a"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos",
+      "statement": "∀ (H : Type u_3) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] (W : Type u_4) [inst_3 : NormedAddCommGroup W] [inst_4 : NormedSpace ℝ W] [CompleteSpace W] [Nontrivial W], 2 ≤ Module.rank ℝ H → 0 < SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex W → SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (WithLp 1 (H × W)) = min (√(243 / 343)) (SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex W)",
+      "statement_sha256": "b938cf4e3fe23128e22b5002ff46de508ad759c253258c119f0035fdbe0e1342"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_pair",
+      "statement": "∀ (H : Type u_2) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H], 2 ≤ Module.rank ℝ H → SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (WithLp 1 (H × H)) = √(243 / 343)",
+      "statement_sha256": "46240f1129aec76125345b3bbb96c7311b1613a9714bd8b089c5bb46ee832817"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert",
+      "statement": "∀ (H : Type u_3) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] (W : Type u_4) [inst_3 : NormedAddCommGroup W] [inst_4 : InnerProductSpace ℝ W] [CompleteSpace W] [Nontrivial W], 2 ≤ Module.rank ℝ H → SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (H × W) = √(243 / 343)",
+      "statement_sha256": "cb738d27fc0ced4d77b7bf2c285aa125319281f9fccb7b31d0c433306b0f1f25"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le",
+      "statement": "∀ (H : Type u_3) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] (W : Type u_4) [inst_3 : NormedAddCommGroup W] [inst_4 : NormedSpace ℝ W] [CompleteSpace W] [Nontrivial W], 2 ≤ Module.rank ℝ H → SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (H × W) ≤ √(243 / 343)",
+      "statement_sha256": "c0e8850112356764fc3d1afd26581377c2a200ced47065b5fe08c0646a222ac0"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos",
+      "statement": "∀ (H : Type u_3) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] (W : Type u_4) [inst_3 : NormedAddCommGroup W] [inst_4 : NormedSpace ℝ W] [CompleteSpace W] [Nontrivial W], 2 ≤ Module.rank ℝ H → 0 < SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex W → SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (H × W) = min (√(243 / 343)) (SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex W)",
+      "statement_sha256": "0d2cd5254f793dc9fc79badc3de3411db4b782662ec1e451f4aa44b993ff5f38"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_pair",
+      "statement": "∀ (H : Type u_2) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H], 2 ≤ Module.rank ℝ H → SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (H × H) = √(243 / 343)",
+      "statement_sha256": "65b9898c1241e6880296cab42896a66ad00dba6618729ed86a96bd637b379598"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.supSum_rows",
+      "statement": "∀ (Y : Type u_3) [inst : NormedAddCommGroup Y] [inst_1 : NormedSpace ℝ Y] (W : Type u_4) [inst_2 : NormedAddCommGroup W] [inst_3 : NormedSpace ℝ W] [CompleteSpace Y] [CompleteSpace W] [Nontrivial Y] [Nontrivial W] (T : Y × W →L[ℝ] Y × W), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius T = max (SecondNumericalIndexOfRealHilbertSupAndS.rowRadius (SecondNumericalIndexOfRealHilbertSupAndS.supBlock11 T) (SecondNumericalIndexOfRealHilbertSupAndS.supBlock12 T)) (SecondNumericalIndexOfRealHilbertSupAndS.rowRadius (SecondNumericalIndexOfRealHilbertSupAndS.supBlock22 T) (SecondNumericalIndexOfRealHilbertSupAndS.supBlock21 T)) ∧ ‖T‖ = max ‖(SecondNumericalIndexOfRealHilbertSupAndS.supBlock11 T).coprod (SecondNumericalIndexOfRealHilbertSupAndS.supBlock12 T)‖ ‖(SecondNumericalIndexOfRealHilbertSupAndS.supBlock21 T).coprod (SecondNumericalIndexOfRealHilbertSupAndS.supBlock22 T)‖ ∧ ({K : Y × W →L[ℝ] Y × W | SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius K = 0} = {K : Y × W →L[ℝ] Y × W | ∃ (S : Y →L[ℝ] Y) (R : W →L[ℝ] W), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius S = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius R = 0 ∧ SecondNumericalIndexOfRealHilbertSupAndS.IsSupDiag K S R} → SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm T = max (sInf {a : ℝ | ∃ (S : Y →L[ℝ] Y), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius S = 0 ∧ a = ‖(SecondNumericalIndexOfRealHilbertSupAndS.supBlock11 T - S).coprod (SecondNumericalIndexOfRealHilbertSupAndS.supBlock12 T)‖}) (sInf {a : ℝ | ∃ (R : W →L[ℝ] W), SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius R = 0 ∧ a = ‖(SecondNumericalIndexOfRealHilbertSupAndS.supBlock21 T).coprod (SecondNumericalIndexOfRealHilbertSupAndS.supBlock22 T - R)‖}))",
+      "statement_sha256": "5bf2159f0a320be669353576f82a7eabbd99997bb188b4f6cdabce2657e7ab3a"
+    },
+    {
+      "name": "SecondNumericalIndexOfRealHilbertSupAndS.witness_supSum_oneSum",
+      "statement": "∀ (H : Type u_2) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] (W : Type u_4) [inst_3 : NormedAddCommGroup W] [inst_4 : NormedSpace ℝ W] [CompleteSpace W] (e₁ e₂ : H), ‖e₁‖ = 1 → ‖e₂‖ = 1 → inner ℝ e₁ e₂ = 0 → ∀ (w₁ : W) (w₁' : W →L[ℝ] ℝ), SecondNumericalIndexOfRealHilbertSupAndS.IsNormingPair w₁ w₁' → ∀ (T : H × W →L[ℝ] H × W), (∀ (y : H) (w : W), T (y, w) = ((7 * inner ℝ y e₁) • e₁ - inner ℝ y e₂ • e₂ + (8 * w₁' w) • e₂, 0)) → ∀ (T' : WithLp 1 (H × W) →L[ℝ] WithLp 1 (H × W)), (∀ (y : H) (w : W), T' (WithLp.toLp 1 (y, w)) = WithLp.toLp 1 ((7 * inner ℝ y e₁) • e₁ - inner ℝ y e₂ • e₂, (8 * inner ℝ y e₂) • w₁)) → SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius T = 9 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius T' = 9 ∧ SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm T = 7 * √21 / 3 ∧ SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm T' = 7 * √21 / 3 ∧ 7 * √21 / 3 = 7 * √(7 / 3) ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (H × W) ≤ √(243 / 343) ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (WithLp 1 (H × W)) ≤ √(243 / 343)",
+      "statement_sha256": "590e5ec95d5c621aba343e8611bd62e1aee54c561c0016f7a431b94bd2603494",
+      "statement_typed": "∀ (H : Type u_2) [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [CompleteSpace H] (W : Type u_4) [inst_3 : NormedAddCommGroup W] [inst_4 : NormedSpace ℝ W] [CompleteSpace W] (e₁ e₂ : H), ‖e₁‖ = 1 → ‖e₂‖ = 1 → inner ℝ e₁ e₂ = 0 → ∀ (w₁ : W) (w₁' : W →L[ℝ] ℝ), SecondNumericalIndexOfRealHilbertSupAndS.IsNormingPair w₁ w₁' → ∀ (T : H × W →L[ℝ] H × W), (∀ (y : H) (w : W), (T : H × W → H × W) (y, w) = ((7 * inner ℝ y e₁) • e₁ - inner ℝ y e₂ • e₂ + (8 * (w₁' : W → ℝ) w) • e₂, 0)) → ∀ (T' : WithLp 1 (H × W) →L[ℝ] WithLp 1 (H × W)), (∀ (y : H) (w : W), (T' : WithLp 1 (H × W) → WithLp 1 (H × W)) (WithLp.toLp 1 (y, w)) = WithLp.toLp 1 ((7 * inner ℝ y e₁) • e₁ - inner ℝ y e₂ • e₂, (8 * inner ℝ y e₂) • w₁)) → SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius T = 9 ∧ SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius T' = 9 ∧ SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm T = 7 * √21 / 3 ∧ SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm T' = 7 * √21 / 3 ∧ 7 * √21 / 3 = 7 * √(7 / 3) ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (H × W) ≤ √(243 / 343) ∧ SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex (WithLp 1 (H × W)) ≤ √(243 / 343)"
+    }
+  ]
+}

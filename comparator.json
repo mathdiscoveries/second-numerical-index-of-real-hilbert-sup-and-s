@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_pair",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_pair",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_pair",
+    "SecondNumericalIndexOfRealHilbertSupAndS.index_constant_closed_form",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_complex_pair",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_line",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual",
+    "SecondNumericalIndexOfRealHilbertSupAndS.exists_infiniteDimensional_secondNumericalIndex_eq_zero",
+    "SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_unconditional",
+    "SecondNumericalIndexOfRealHilbertSupAndS.supSum_rows",
+    "SecondNumericalIndexOfRealHilbertSupAndS.oneSum_cols",
+    "SecondNumericalIndexOfRealHilbertSupAndS.lieAlgebra_supSum_oneSum",
+    "SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex_hilbert_sum_eq_zero",
+    "SecondNumericalIndexOfRealHilbertSupAndS.scalar_inequality",
+    "SecondNumericalIndexOfRealHilbertSupAndS.planar_inequality",
+    "SecondNumericalIndexOfRealHilbertSupAndS.hilbert_row_inequality",
+    "SecondNumericalIndexOfRealHilbertSupAndS.folding_supSum_oneSum",
+    "SecondNumericalIndexOfRealHilbertSupAndS.witness_supSum_oneSum"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,962 @@
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.affine_minimum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.axial_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.dot_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.dot_det_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.dot_in_frame' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.dot_opposite' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.edge_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.edge_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.exists_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.exists_edge_square' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.rotated_contact_factor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.rotated_contact_factor_raw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.shift_of_cone_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.split_of_affine_defects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.split_of_affine_shifts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.ContactSplit.split_of_shifted_defects' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.abs_apply_le_of_apply_eq_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.abs_apply_le_of_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.apply_eq_of_apply_eq_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.apply_le_norm_mul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.eq_zero_of_numericalRadius_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.exists_rep_of_norm_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.exists_unit_norming' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.finrank_eq_one_of_not_two_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.hilbert_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.hilbert_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.index_mul_le_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.isNormingPair_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.le_secondNumericalIndex_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.normingPair_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.numericalIndex_mul_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.numericalIndex_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.numericalRadius_skewPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.numericalRadius_smul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.one_le_numericalIndex_of_finrank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.opNorm_le_of_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.sqrt_index_mul_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Gen.witnessScale_nine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.abs_testCol_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.apply_eq_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.col_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.col_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.diag1_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.diag1_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.eq_inl1_add_inr1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.exists_quotientNorm_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.fold_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.inl1_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.inl1_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.inl1_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.inr1_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.inr1_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.inr1_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.isNormingPair_col' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.isNormingPair_col2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.lower_of_hilbert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.lower_of_numericalIndex_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.mul_quotientNorm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.norm1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.norm_comp_inl1_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.norm_comp_inr1_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.norm_diag1_zero_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.norm_inl1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.norm_inr1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.norm_toLp1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.norm_witnessCol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.norm_witnessSumW_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.normingPair_parts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.numericalRadius_diag1_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.numericalRadius_diag1_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.numericalRadius_witnessSumW_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.one_le_norm_witnessSumW_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.quotientNorm_diag1_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.quotientNorm_witnessSumW' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.secondNumericalIndex_le_numericalIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.testCol_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.toLp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.witnessCol_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.witnessSumW_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSum.witnessSumW_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.abs_apply_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.apply_eq_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.apply_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.apply_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.diag_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.exists_quotientNorm_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.fold_ball' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.fold_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.isNormingPair_liftFst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.isNormingPair_liftSnd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.liftFst_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.liftSnd_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.lower_of_hilbert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.lower_of_numericalIndex_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.mul_quotientNorm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.norm_diag_zero_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.norm_fst_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.norm_snd_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.norm_witnessSupW_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.normingPair_parts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.numericalRadius_diag_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.numericalRadius_diag_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.numericalRadius_witnessSupW_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.one_le_norm_witnessSupW_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.quotientNorm_diag_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.quotientNorm_witnessSupW' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.row_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.row_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.secondNumericalIndex_le_numericalIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.witnessCross_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.witnessSupW_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.GenSup.witnessSupW_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.conjOperator_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.continuous_numericalRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.dualSupEquiv_symm_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.eq_zero_of_forall_mul_le_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.eq_zero_of_numericalRadius_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.exists_lower_bound_on_complement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.exists_mul_quotientNorm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.exists_range_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.inner_planeRotation_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.lipschitzWith_numericalRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.mem_zeroRadiusSubmodule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.nontrivial_of_numericalIndex_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.norm_add_smul_planeRotation_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.norm_planeRotation_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.norm_prod_dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.norm_rotationSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.norm_rotationSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.normingPair_apply_eq_zero_of_perturb' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalIndex_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalIndex_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalIndex_le_secondNumericalIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalIndex_mul_norm_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalIndex_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalIndex_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalIndex_sum_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalIndex_sup_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalRadius_add_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalRadius_conjOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalRadius_le_add_dist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalRadius_le_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalRadius_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalRadius_real' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalRadius_rotationSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalRadius_rotationSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalRadius_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.numericalRadius_smul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.planeRotation_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.planeRotation_first' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.prod_dual_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.quotientNorm_conjOperator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.quotientNorm_eq_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.rank_euclideanPlane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.rotationSum_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.rotationSup_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.secondNumericalIndex_congr' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.secondNumericalIndex_eq_numericalIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.secondNumericalIndex_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.secondNumericalIndex_pos_of_finiteDimensional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.sqrt_index_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.zeroRadius_eq_singleton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Index.zero_le_numericalRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.apply_inj_eq_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.blockOp_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.compress_blockOp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.exists_norm_eq_one_numericalRadius_lt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.inj_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.inj_apply_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.isNormingPair_inj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.nontrivial_lp_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.norm_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.norm_blockOp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.norm_compress_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.norm_eq_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.norm_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.numericalRadius_blockOp_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.numericalRadius_compress_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.proj_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.proj_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.quotientNorm_blockOp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.L1Sum.secondNumericalIndex_lp_one_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.abs_support_axial_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.abs_support_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.eq_of_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.eval_axial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.eval_combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.eval_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.exists_extrema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.norm_bound_of_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.support_combine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.support_const_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.support_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.support_le_of_contacts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.Row.support_le_of_eval_combine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.abs_testCol_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.col_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.diagSkew1_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.diagSkew1_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.eq_inl1_add_inr1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.inl1_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.inr1_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.isNormingPair_col' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.isNormingPair_col2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.norm1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.norm_inl1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.norm_inr1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.norm_toLp1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.norm_witnessSum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.normingPair_struct1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.numericalRadius_diagSkew1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.numericalRadius_witnessSum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.one_le_norm_witnessSum_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.quotientNorm_le_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.quotientNorm_witnessSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.sub_inl1_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.sub_inl1_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.sub_inr1_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.sub_inr1_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.testCol_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.toLp_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.witnessSum_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SumOne.witnessSum_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.apply_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.apply_snd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.diagSkew_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.isNormingPair_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.isNormingPair_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.norm_fst_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.norm_snd_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.norm_witnessSup_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.normingPair_struct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.numericalRadius_diagSkew' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.numericalRadius_witnessSup_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.one_le_norm_witnessSup_sub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.quotientNorm_le_sup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.quotientNorm_witnessSup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.testFst_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.testSnd_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.witnessSup_fst' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.SupSum.witnessSup_snd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.abs_row_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.continuousOn_numericalIndex_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.embed_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.embed_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.euclid_le_two_sup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.euclid_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.exists_planeParam' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.exists_plane_numericalIndex_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.finrank_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.isNormingPair_sup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.norm_conj_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.norm_le_numericalRadius_sup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.norm_one_add_smul_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.norm_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.norm_proj_sup' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.norm_reparam_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.numericalIndex_hilbert_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.numericalIndex_plane_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.numericalIndex_plane_sub_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.numericalIndex_plane_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.numericalIndex_sup_plane' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.numericalIndex_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.one_add_mul_numericalRadius_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.reparam_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.sup_le_euclid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.TwoDim.toVec_reparam' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.abs_affine_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.abs_eq_one_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.axial_cubic_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.axial_envelope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.axial_objective_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.axial_objective_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.axial_parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.axial_row_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.cone_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.contact_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.eq_smul_of_inner_eq_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.existsSecondNumericalIndexZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.exists_complete_nontrivial_infiniteDimensional_secondNumericalIndex_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.exists_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.exists_infiniteDimensional_secondNumericalIndex_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.exists_inner_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.exists_normingPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.exists_orthonormal_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.exists_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.exists_unit_perp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.folding_supSum_oneSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.hilbert_row_inequality' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.index_constant_closed_form' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_antisymm_of_sphere' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_e₁_testU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_e₁_testZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_e₂_testU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_e₂_testZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_normalize_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_self_normalize' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_skewPart_self' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_sq_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_sub_skewPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_testU_witnessB' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_testU_witnessS' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_witnessB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_witnessB_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_witnessS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inner_witnessS_comm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.inv_le_secondNumericalIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.isNormingPair_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.le_numericalRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.le_quotientNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.lieAlgebra_supSum_oneSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.norm_eq_one_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.norm_le_of_inner_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.norm_normalize_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.norm_smul_e_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.norm_sq_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.norm_testU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.norm_testZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.norm_witnessB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.norm_witnessS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.normingPair_apply_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.normingPair_le_numericalRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.numericalIndex_hilbert_sum_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius_bddAbove' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius_le_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.numericalRadius_zero'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.oneSum_cols' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.planarBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.planar_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.planar_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.quotientNorm_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.scalar_inequality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_complex_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_dual_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_line_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_plane_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_of_existsSecondNumericalIndexZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_range_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_hilbert_gen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_le_gen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_of_numericalIndex_pos_gen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sum_pair'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_hilbert_gen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_le_gen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_of_numericalIndex_pos_gen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_pair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.secondNumericalIndex_sup_pair'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.sharp_constant_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.skew_testPair_cancel' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.sq_sqrt15' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.sq_sqrt21' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.sqrt_index_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.sqrt_ratio_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.sqrt_ratio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.sum_pair_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.sup_pair_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.supSum_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.twoDimNumericalIndexValues' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.twoDimNumericalIndex_of_mem_Icc' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.witnessB_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.witnessS_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.witnessScale_identity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.witnessScale_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.witnessScale_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.witness_form_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.witness_radius_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.witness_supSum_oneSum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.witness_sum_norm_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.witness_sup_norm_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'SecondNumericalIndexOfRealHilbertSupAndS.zero_numericalRadius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
