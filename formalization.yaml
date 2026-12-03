@@ -43,9 +43,9 @@ sources:
     id: "https://doi.org/10.4064/sm-142-3-269-280"
     type: paper
     location: "https://doi.org/10.4064/sm-142-3-269-280"
-    relationship: background
+    relationship: formalizes
     author_endorsement: not-contacted
-    note: "Studia Math. 142 (2000), 269-280. Background for Proposition 1 and Example 3(b) (used in KLMM16 Example 3.2, formalized in exists_infiniteDimensional_secondNumericalIndex_eq_zero)."
+    note: "Studia Math. 142 (2000), 269-280 (full text read). Proposition 1 and Example 3(b) (used in KLMM16 Example 3.2) are formalized in exists_infiniteDimensional_secondNumericalIndex_eq_zero."
   - title: "The group of isometries of a Banach space and duality"
     authors:
       - "Miguel Martín"
