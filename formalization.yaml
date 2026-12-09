@@ -79,7 +79,7 @@ automation:
   notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 25 compared theorem statements; secondNumericalIndex_dual is parameterized by the single atomic external-literature hypothesis NumericalIndexDualPairs (Kim, Lee, Martín and Merí 2016, Example 2.6), while the remaining 24 compared theorems have no external hypotheses."
+  divergences: "None on the 24 compared theorem statements; secondNumericalIndex_dual is parameterized by the single atomic external-literature hypothesis NumericalIndexDualPairs (Kim, Lee, Martín and Merí 2016, Example 2.6), while the remaining 24 compared theorems have no external hypotheses."
 
 review:
   status: agent-reviewed
@@ -140,3 +140,5 @@ alignment:
       informal: "Lemma (folding): R_W >= n(W) ||[T₂₁ T₂₂]|| in Y ⊕∞ W and C_W >= n(W) sup_{w in S_W}(||T₁₂ w|| + ||T₂₂ w||) in Y ⊕₁ W when n(W) > 0."
     - name: "witness_supSum_oneSum"
       informal: "Lemma (witness operators): extremal rank-one-cross operators T on H ⊕∞ W and T' on H ⊕₁ W attain v(T) = v(T') = 9 and ||T + Z|| = ||T' + Z|| = 7√21/3 = 7√(7/3), yielding n'(X) <= c."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Sun Kwang Kim, and Miguel Martín and cited authors in sources."

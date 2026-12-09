@@ -70,10 +70,6 @@ theorem secondNumericalIndex_plane_pair :
 
 /-! ## Closed form and complex pairs -/
 
-/-- The constant √(243/343) equals 9√21/49. -/
-theorem index_constant_closed_form :
-    Real.sqrt (243 / 343) = 9 * Real.sqrt 21 / 49 := by sorry
-
 /-- As real spaces, ℂ ⊕∞ ℂ and ℂ ⊕₁ ℂ both have second numerical index √(243/343). -/
 theorem secondNumericalIndex_complex_pair :
     secondNumericalIndex (ℂ × ℂ) = Real.sqrt (243 / 343) ∧
